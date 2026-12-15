@@ -37,12 +37,13 @@ iframe { width: 100%; height: calc(100% - 56px); border: 0; display: block; back
     <button class="btn page-btn is-on" data-p="index.html">Главная /</button>
     <button class="btn page-btn" data-p="studio/index.html">Студия /studio/</button>
     <button class="btn page-btn" data-p="rates-k7m2x9/index.html">Прайс /rates-k7m2x9/</button>
+    <button class="btn page-btn" data-p="__works__">Проекты (4 варианта)</button>
   </div>
 </div>
 <iframe id="frame" src="v1/index.html" title="Превью версии сайта"></iframe>
 <script>
-const PAGES = { home: 'index.html', studio: 'studio/index.html', rates: 'rates-k7m2x9/index.html' };
-const PKEYS = { 'index.html': 'home', 'studio/index.html': 'studio', 'rates-k7m2x9/index.html': 'rates' };
+const PAGES = { home: 'index.html', studio: 'studio/index.html', rates: 'rates-k7m2x9/index.html', works: '__works__' };
+const PKEYS = { 'index.html': 'home', 'studio/index.html': 'studio', 'rates-k7m2x9/index.html': 'rates', '__works__': 'works' };
 let curV = 'v1', curP = 'index.html';
 const frame = document.getElementById('frame');
 function applyHash() {
@@ -53,7 +54,7 @@ function applyHash() {
 function sync(pushHash) {
   document.querySelectorAll('#ver-grp .btn').forEach(x => x.classList.toggle('is-on', x.dataset.v === curV));
   document.querySelectorAll('#page-grp .btn').forEach(x => x.classList.toggle('is-on', x.dataset.p === curP));
-  const target = `${curV}/${curP}`;
+  const target = curP === '__works__' ? 'works-concepts/index.html' : `${curV}/${curP}`;
   if (frame.getAttribute('src') !== target) frame.src = target;
   if (pushHash) history.replaceState(null, '', `#${curV}/${PKEYS[curP] || 'home'}`);
 }

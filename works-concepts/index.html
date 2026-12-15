@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>AI-VFX · Секция «Проекты» — 4 концепта</title>
+<link rel="icon" href="data:,">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--accent:#FFFFFF;--line:rgba(255,255,255,.14)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;background:#000;color:#fff;overflow:hidden}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.bar{height:56px;display:flex;align-items:center;gap:24px;padding:0 20px;border-bottom:1px solid var(--line);background:#08090C;font-family:'Space Mono',monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase}
+.brand{font-family:'Space Grotesk',sans-serif;font-size:14px;letter-spacing:.02em;text-transform:none;white-space:nowrap;color:#FFFFFF}
+.brand span{color:#8E95A4}
+.vs{display:flex;gap:2px;height:100%;min-width:0;overflow-x:auto;scrollbar-width:none}
+.vs::-webkit-scrollbar{display:none}
+.v{position:relative;display:flex;align-items:center;gap:10px;padding:0 14px;height:100%;color:#A8AFB9;white-space:nowrap;transition:color .2s}
+.v b{display:grid;place-items:center;width:24px;height:24px;border:1px solid rgba(255,255,255,.32);font-weight:700;transition:border-color .2s,background .2s,color .2s}
+.v::after{content:'';position:absolute;left:14px;right:14px;bottom:-1px;height:2px;background:var(--accent);transform:scaleX(0);transition:transform .3s}
+.v:hover{color:#fff}
+.v[aria-selected=true]{color:#fff}
+.v[aria-selected=true] b{background:#fff;color:#000;border-color:#fff}
+.v[aria-selected=true]::after{transform:scaleX(1)}
+.sp{flex:1}
+.acc{display:flex;align-items:center;gap:8px;color:#8E95A4}
+.acc button{width:18px;height:18px;border:1px solid rgba(255,255,255,.35)}
+.acc button[aria-pressed=true]{outline:1px solid #fff;outline-offset:2px}
+.ext{color:#A8AFB9;text-decoration:none;white-space:nowrap}
+.ext:hover{color:#fff}
+iframe{display:block;width:100%;height:calc(100dvh - 56px);border:0;background:#000}
+@media (max-width:760px){.brand span,.v i,.acc span,.ext{display:none}.bar{gap:10px;padding:0 10px}.v{padding:0 8px}}
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="brand">AI-VFX <span>/ «Проекты и разборы шотов»</span></div>
+  <div class="vs" role="tablist" aria-label="Варианты">
+    <button class="v" role="tab" data-v="a"><b>A</b><i style="font-style:normal">Cinema Index</i></button>
+    <button class="v" role="tab" data-v="b"><b>B</b><i style="font-style:normal">Case Wall</i></button>
+    <button class="v" role="tab" data-v="c"><b>C</b><i style="font-style:normal">Filmstrip</i></button>
+    <button class="v" role="tab" data-v="d"><b>D</b><i style="font-style:normal">Theater</i></button>
+  </div>
+  <div class="sp"></div>
+  <div class="acc"><span>Акцент</span>
+    <button data-a="FFFFFF" style="background:#FFFFFF" aria-label="Акцент SpaceX-белый"></button>
+    <button data-a="1C5BFF" style="background:#1C5BFF" aria-label="Акцент синий"></button>
+    <button data-a="8A8F99" style="background:#8A8F99" aria-label="Акцент монохром"></button>
+  </div>
+  <a class="ext" id="ext" href="a.html" target="_blank" rel="noopener">Открыть отдельно ↗</a>
+</div>
+<iframe id="fr" title="Вариант секции"></iframe>
+<script>
+(function(){
+var fr=document.getElementById('fr'),v='a',a='FFFFFF';
+try{var h=location.hash.slice(1).split('&');h.forEach(function(p){var kv=p.split('=');if(kv[0]==='v'&&/^[abcd]$/.test(kv[1]))v=kv[1];if(kv[0]==='accent'&&/^[0-9a-fA-F]{6}$/.test(kv[1]))a=kv[1]})}catch(e){}
+function go(){var url=v+'.html'+(a!=='FFFFFF'?'?accent='+a:'');if(fr.getAttribute('src')!==url)fr.setAttribute('src',url);document.getElementById('ext').href=url;
+  document.querySelectorAll('.v').forEach(function(b){b.setAttribute('aria-selected',b.dataset.v===v?'true':'false')});
+  document.querySelectorAll('.acc button').forEach(function(b){b.setAttribute('aria-pressed',b.dataset.a===a?'true':'false')});
+  document.documentElement.style.setProperty('--accent','#'+a);history.replaceState(null,'','#v='+v+(a!=='FFFFFF'?'&accent='+a:''))}
+document.querySelectorAll('.v').forEach(function(b){b.onclick=function(){v=b.dataset.v;go()}});
+document.querySelectorAll('.acc button').forEach(function(b){b.onclick=function(){a=b.dataset.a;go()}});
+document.addEventListener('keydown',function(e){if(/^[abcd1234]$/i.test(e.key)&&!e.metaKey&&!e.ctrlKey){var k=e.key.toLowerCase();v='1234'.indexOf(k)>=0?'abcd'['1234'.indexOf(k)]:k;go()}});
+go();
+})();
+</script>
+</body>
+</html>
