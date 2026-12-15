@@ -3,7 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>AI-VFX — 3 полные версии сайта (Главная + Прайс)</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230B0C0E'/%3E%3Ccircle cx='16' cy='16' r='6' fill='%23E50914'/%3E%3C/svg%3E">
+<title>AI-VFX — 3 полные версии сайта (Главная · Студия · Прайс)</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
@@ -34,22 +35,32 @@ iframe { width: 100%; height: calc(100% - 56px); border: 0; display: block; back
   </div>
   <div class="grp" id="page-grp">
     <button class="btn page-btn is-on" data-p="index.html">Главная /</button>
+    <button class="btn page-btn" data-p="studio/index.html">Студия /studio/</button>
     <button class="btn page-btn" data-p="rates-k7m2x9/index.html">Прайс /rates-k7m2x9/</button>
   </div>
 </div>
 <iframe id="frame" src="v1/index.html" title="Превью версии сайта"></iframe>
 <script>
+const PAGES = { home: 'index.html', studio: 'studio/index.html', rates: 'rates-k7m2x9/index.html' };
+const PKEYS = { 'index.html': 'home', 'studio/index.html': 'studio', 'rates-k7m2x9/index.html': 'rates' };
 let curV = 'v1', curP = 'index.html';
 const frame = document.getElementById('frame');
-function sync() { frame.src = `${curV}/${curP}`; }
-document.querySelectorAll('#ver-grp .btn').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('#ver-grp .btn').forEach(x => x.classList.remove('is-on'));
-  b.classList.add('is-on'); curV = b.dataset.v; sync();
-}));
-document.querySelectorAll('#page-grp .btn').forEach(b => b.addEventListener('click', () => {
-  document.querySelectorAll('#page-grp .btn').forEach(x => x.classList.remove('is-on'));
-  b.classList.add('is-on'); curP = b.dataset.p; sync();
-}));
+function applyHash() {
+  const h = (location.hash || '').replace(/^#/, '').split('/');
+  if (['v1', 'v2', 'v3'].includes(h[0])) curV = h[0];
+  if (h[1] && PAGES[h[1]]) curP = PAGES[h[1]];
+}
+function sync(pushHash) {
+  document.querySelectorAll('#ver-grp .btn').forEach(x => x.classList.toggle('is-on', x.dataset.v === curV));
+  document.querySelectorAll('#page-grp .btn').forEach(x => x.classList.toggle('is-on', x.dataset.p === curP));
+  const target = `${curV}/${curP}`;
+  if (frame.getAttribute('src') !== target) frame.src = target;
+  if (pushHash) history.replaceState(null, '', `#${curV}/${PKEYS[curP] || 'home'}`);
+}
+applyHash(); sync(false);
+window.addEventListener('hashchange', () => { applyHash(); sync(false); });
+document.querySelectorAll('#ver-grp .btn').forEach(b => b.addEventListener('click', () => { curV = b.dataset.v; sync(true); }));
+document.querySelectorAll('#page-grp .btn').forEach(b => b.addEventListener('click', () => { curP = b.dataset.p; sync(true); }));
 </script>
 </body>
 </html>

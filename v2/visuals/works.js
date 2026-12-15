@@ -8,9 +8,11 @@ const spring = (x, resp = .4) => ({ x, v: 0, t: x, resp }); function step(s, dt)
 let noteT; function say(t, ms = 1400) { $('note').textContent = t; $('note').classList.add('on'); clearTimeout(noteT); if (ms) noteT = setTimeout(() => $('note').classList.remove('on'), ms); }
 
 // ---------- откуда брать медиа: тот же сайт, localhost или поддомен ai-vfx.com; прочие адреса не принимаем
-const base = (() => { try { const m = new URLSearchParams(location.hash.slice(1)).get('m'); if (!m) return null; const u = new URL(m, location.href), h = u.hostname; if (!/^https?:$/.test(u.protocol)) return null; if (u.origin === location.origin || h === 'localhost' || h === '127.0.0.1' || h === 'ai-vfx.com' || h.endsWith('.ai-vfx.com')) return u.href.replace(/\/?$/, '/'); } catch { } return null; })();
+const hashParams = new URLSearchParams(location.hash.slice(1));
+const maxQ = hashParams.get('q') || '';
+const base = (() => { try { const m = hashParams.get('m'); if (!m) return null; const u = new URL(m, location.href), h = u.hostname; if (!/^https?:$/.test(u.protocol)) return null; if (u.origin === location.origin || h === 'localhost' || h === '127.0.0.1' || h === 'ai-vfx.com' || h.endsWith('.ai-vfx.com')) return u.href.replace(/\/?$/, '/'); } catch { } return null; })();
 const cat = await fetch('works.json?v=11').then(r => r.json()).catch(() => null);
-if (!cat || !base) { say('Медиа плеера не подключено', 0); throw new Error('works: no catalog or media base'); }
+if (!cat || !base) { say('Медиа плеера не подключено', 0); if (parent !== window) parent.postMessage({ type: 'aivfx:works-error' }, location.origin === 'null' ? '*' : location.origin); throw new Error('works: no catalog or media base'); }
 
 const TS = 30, SW = 320, SN = 32;   // TS — только шкала меток времени для декодера; SW, SN — ширина кадра и число кадров в листе превью
 const shots = new Map(), film = []; let total = 0;
@@ -23,16 +25,22 @@ const cur = () => shots.get(queue[qi]);
 
 // ---------- превью. Неподвижным плиткам ленты хватает одного кадра: они берутся из общего листа постеров.
 // Лист из 32 кадров нужен только текущему шоту и его соседям: пока не раскодированы настоящие кадры и там, где декодера нет.
-let posters = null; fetch(base + cat.posters.file).then(r => r.ok ? r.blob() : Promise.reject()).then(createImageBitmap).then(b => { posters = b; drawn = ''; }).catch(() => { });
+let posters = null, readySent = false, postersFailed = false;
+const notifyReady = () => { if (!readySent) { readySent = true; if (parent !== window) parent.postMessage({ type: 'aivfx:works-ready' }, location.origin === 'null' ? '*' : location.origin); } };
+fetch(base + cat.posters.file).then(r => r.ok ? r.blob() : Promise.reject()).then(createImageBitmap).then(b => { posters = b; drawn = ''; notifyReady(); }).catch(() => { postersFailed = true; });
 const sheets = new Map(), SHEETS = 10; let sheetBusy = false;
 async function fetchSheets() {
   if (sheetBusy) return; sheetBusy = true; let fails = 0;
   while (visible && fails < 4) {
     const n = queue.length, want = [0, 1, -1, 2].map(d => queue[mod(qi + d, n)]), id = want.find(i => !sheets.has(i)); if (id == null) break;
     sheets.set(id, null);
-    try { const r = await fetch(base + cat.sheets + id + '.jpg'); if (!r.ok) throw 0; sheets.set(id, await createImageBitmap(await r.blob())); fails = 0; drawn = ''; }
+    try { const r = await fetch(base + cat.sheets + id + '.jpg'); if (!r.ok) throw 0; sheets.set(id, await createImageBitmap(await r.blob())); fails = 0; drawn = ''; notifyReady(); }
     catch { sheets.delete(id); fails++; await new Promise(r => setTimeout(r, 1200)); }
     for (const [k, v] of sheets) { if (sheets.size <= SHEETS) break; if (want.includes(k) || !v) continue; v.close(); sheets.delete(k); }
+  }
+  if (fails >= 4 && postersFailed && !readySent) {
+    say('Медиа недоступно с этого домена', 0);
+    if (parent !== window) parent.postMessage({ type: 'aivfx:works-error' }, location.origin === 'null' ? '*' : location.origin);
   }
   sheetBusy = false;
 }
@@ -46,7 +54,7 @@ const still = (g, s, t, x, y, w, h) => {
 const CAP = 44, BUDGET = 70e6, cache = new Map(), bytes = new Map(), flying = new Map(); let dec = null, need = [], failed = null, boots = 0;
 // hd — 1080p, как в исходнике (около 14 Мбит/с); md — 1280 px (около 7); sd — 960 px (около 4). Телефону хватает sd,
 // остальным качество подбирается по измеренной скорости загрузки и может меняться в обе стороны от шота к шоту.
-const net = navigator.connection || {}, small = innerWidth <= 760 || net.saveData || /2g|3g/.test(net.effectiveType || '');
+const net = navigator.connection || {}, small = maxQ === 'sd' || innerWidth <= 760 || net.saveData || /2g|3g/.test(net.effectiveType || '');
 const pick = v => small ? 'sd' : v >= 18 ? 'hd' : v >= 9.5 ? 'md' : 'sd';
 let mbps = 0, quality = small ? 'sd' : net.downlink && net.downlink < 5 ? 'sd' : net.downlink && net.downlink < 9.5 ? 'md' : 'hd';
 function load(id) {
@@ -72,7 +80,7 @@ const FULL = [0, 0, 1, 1];
 const bare = (w, h, s) => Math.abs(w / h - s.ar) > .06;
 function paint(g, b, s, x, y, w, h) { if (!bare(b.width, b.height, s)) return g.drawImage(b, x, y, w, h); const c = s.crop; g.drawImage(b, c[0] * b.width, c[1] * b.height, c[2] * b.width, c[3] * b.height, x, y, w, h); }
 async function boot() {
-  dec = null; if (!('VideoDecoder' in window) || boots++ > 5) return;   // без декодера плеер показывает кадры из листов превью
+  dec = null; if (maxQ === 'sheets' || !('VideoDecoder' in window) || boots++ > 5) return;   // без декодера плеер показывает кадры из листов превью
   try { if (!(await VideoDecoder.isConfigSupported({ codec: cat.codec })).supported) return; } catch { return; }
   dec = new VideoDecoder({
     // Картинку из кадра делаем целиком, без обрезки: в части браузеров createImageBitmap с прямоугольником обрезки
@@ -89,7 +97,7 @@ function trim() { if (cache.size <= CAP) return; const rank = new Map(need.map((
 // на паузе кадр показываем в полном качестве, даже если шот идёт в лёгком: один кадр 1080p — это один небольшой запрос
 const sharp = new Set();
 async function sharpen() {
-  if (playing || !dec || dec.state !== 'configured') return; const S = cur(), i = Math.floor(frame), f = S.s + i, e = bytes.get(S.id);
+  if (maxQ === 'sd' || maxQ === 'sheets' || playing || !dec || dec.state !== 'configured') return; const S = cur(), i = Math.floor(frame), f = S.s + i, e = bytes.get(S.id);
   if (!e || e.q === 'hd' || sharp.has(f) || flying.has(f) || !cache.has(f)) return; sharp.add(f);
   try { const r = await fetch(`${base}hd/${S.id}.h264`, { headers: { Range: `bytes=${S.hd[i]}-${S.hd[i + 1] - 1}` } }); if (r.status !== 206) throw 0; const d = new Uint8Array(await r.arrayBuffer()); if (flying.has(f) || !dec || dec.state !== 'configured') throw 0; flying.set(f, 'hd'); dec.decode(new EncodedVideoChunk({ type: 'key', timestamp: Math.round(f / TS * 1e6), data: d })); }
   catch { sharp.delete(f); }
@@ -100,7 +108,7 @@ function around(k) { // кадр в k шагах отсюда, если идти
   let i = qi, f = Math.floor(frame) + k, g = 0; while (f < 0 && g++ < 40) { i = mod(i - 1, queue.length); f += shots.get(queue[i]).n; } while (f >= shots.get(queue[i]).n && g++ < 40) { f -= shots.get(queue[i]).n; i = mod(i + 1, queue.length); } return shots.get(queue[i]).s + f;
 }
 let needKey = '', lastPos = 0, run = 0; const pos = () => run;
-function plan(again) { const k = queue[qi] + ':' + Math.floor(frame) + ':' + dir; if (k === needKey && !again) return; needKey = k; const o = new Set([around(0)]); const v = Math.abs(pos() - lastPos); lastPos = pos(); if (v > 14) for (let i = 1; i <= 3; i++) o.add(around(Math.round(v * i) * dir)); else for (let i = 1; i <= 20; i++) { o.add(around(i * dir)); if (i <= 9) o.add(around(-i * dir)); } need = [...o]; pump(); if (!dec) return; const n = queue.length; for (const d of [0, dir, 2 * dir]) if (!load(queue[mod(qi + d, n)]).done) break; }   // вперёд по ходу движения; назад — только когда листают назад
+function plan(again) { const k = queue[qi] + ':' + Math.floor(frame) + ':' + dir; if (k === needKey && !again) return; needKey = k; if (maxQ === 'sheets' || !dec) return; const o = new Set([around(0)]); const v = Math.abs(pos() - lastPos); lastPos = pos(); if (v > 14) for (let i = 1; i <= 3; i++) o.add(around(Math.round(v * i) * dir)); else for (let i = 1; i <= 20; i++) { o.add(around(i * dir)); if (i <= 9) o.add(around(-i * dir)); } need = [...o]; pump(); if (!dec) return; const n = queue.length; for (const d of [0, dir, 2 * dir]) if (!load(queue[mod(qi + d, n)]).done) break; }   // вперёд по ходу движения; назад — только когда листают назад
 let shownF = -1; function best(S) { const f = S.s + Math.floor(frame); if (cache.has(f)) return f; for (let d = 1; d < 5; d++) for (const g of [f - d * dir, f + d * dir]) if (g >= S.s && g < S.e && cache.has(g)) return g; return -1; }
 
 // ---------- движение по кругу
@@ -120,7 +128,7 @@ for (const [id, label] of [['all', 'All'], ...cat.tags.filter(t => count[t[0]])]
 function ui() { for (const b of $('tags').children) b.setAttribute('aria-pressed', b.dataset.t === filter); $('film').textContent = cur().film; $('count').textContent = `${qi + 1} / ${queue.length}`; }
 
 // ---------- ввод: стрелки влево-вправо и пробел остаются плееру, вертикальные жесты отдаём странице (она листает развороты)
-const framed = parent !== window, tell = m => { if (framed) parent.postMessage(m, location.origin); };
+const framed = parent !== window, tell = m => { if (framed) parent.postMessage(m, location.origin === 'null' ? '*' : location.origin); };
 const full = () => !!document.fullscreenElement;
 $('fs').onclick = e => { full() ? document.exitFullscreen() : document.documentElement.requestFullscreen().catch(() => { }); e.currentTarget.blur(); };
 document.addEventListener('fullscreenchange', () => { const on = full(), t = on ? 'Свернуть' : 'Во весь экран'; $('fs').classList.toggle('is-full', on); $('fs').title = t; $('fs').setAttribute('aria-label', t); });

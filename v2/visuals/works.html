@@ -1,9 +1,9 @@
 <!doctype html><html lang="ru"><meta charset="utf-8">
 <!-- Защитные настройки продублированы в странице: основная площадка (Яндекс Object Storage) не умеет
      отдавать заголовки ответа. Политика должна совпадать с site/static/_headers (landing_page#25). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.simpleicons.org; connect-src 'self' https://ai-vfx-concierge.ai-vfx.workers.dev https://d5ds4gp942hnhgrnkj18.7qsg961h.apigw.yandexcloud.net https://cloudflareinsights.com https://eu.i.posthog.com https://eu-assets.i.posthog.com; worker-src 'self' blob:; frame-src 'self' https://challenges.cloudflare.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.simpleicons.org; media-src 'self' blob:; connect-src 'self' https://ai-vfx-concierge.ai-vfx.workers.dev https://d5ds4gp942hnhgrnkj18.7qsg961h.apigw.yandexcloud.net https://cloudflareinsights.com https://eu.i.posthog.com https://eu-assets.i.posthog.com; worker-src 'self' blob:; frame-src 'self' https://challenges.cloudflare.com; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script>/* замена frame-ancestors: в чужой рамке страница не показывается */try{if(window.top!==window.self&&window.top.location.origin!==window.location.origin)throw 0}catch(e){document.documentElement.style.display="none"}</script>
+<script>/* замена frame-ancestors: в чужой рамке страница не показывается */try{if(window.top!==window.self&&location.protocol!=='file:'&&window.top.location.origin!==window.location.origin)throw 0}catch(e){document.documentElement.style.display="none"}</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" href="data:,"><title>Проекты студии</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -49,4 +49,4 @@ body.paused .badge{opacity:1}
 <div class="state" aria-hidden="true"><i id="state-ic"><svg class="ic-pause" viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg><svg class="ic-play" viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></i></div>
 <div class="badge" id="badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg>пауза</div>
 <div class="note" id="note" role="status"></div>
-<script type="module" src="works.js?v=12"></script></html>
+<script type="module" src="works.js?v=13"></script></html>

@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <!-- Защитные настройки продублированы в странице: основная площадка (Яндекс Object Storage) не умеет
      отдавать заголовки ответа. Политика должна совпадать с site/static/_headers (landing_page#25). -->
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.simpleicons.org; connect-src 'self' https://ai-vfx-concierge.ai-vfx.workers.dev https://d5ds4gp942hnhgrnkj18.7qsg961h.apigw.yandexcloud.net https://cloudflareinsights.com https://eu.i.posthog.com https://eu-assets.i.posthog.com; worker-src 'self' blob:; frame-src 'self' https://challenges.cloudflare.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.simpleicons.org; media-src 'self' blob:; connect-src 'self' https://ai-vfx-concierge.ai-vfx.workers.dev https://d5ds4gp942hnhgrnkj18.7qsg961h.apigw.yandexcloud.net https://cloudflareinsights.com https://eu.i.posthog.com https://eu-assets.i.posthog.com; worker-src 'self' blob:; frame-src 'self' https://challenges.cloudflare.com; base-uri 'self'; form-action 'self'; object-src 'none'">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<script>/* замена frame-ancestors: в чужой рамке страница не показывается */try{if(window.top!==window.self&&window.top.location.origin!==window.location.origin)throw 0}catch(e){document.documentElement.style.display="none"}</script>
+<script>/* замена frame-ancestors: в чужой рамке страница не показывается */try{if(window.top!==window.self&&location.protocol!=='file:'&&window.top.location.origin!==window.location.origin)throw 0}catch(e){document.documentElement.style.display="none"}</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI-VFX · draft v1</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -2676,7 +2676,7 @@ document.addEventListener('DOMContentLoaded', () => {
       <path d="M3 7a1 1 0 0 1 1-1h5l2 2h8a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/>
     </svg>`,
   };
-  const ICON_BASE = '/icons/';
+  const ICON_BASE = '../icons/';
 
   const NODES = [
     { id:'p-dir',  type:'person', cat:'people', label:'CEO',        meta:'', x:0.05, y:0.12, iconType:'inline', icon:'person' },
