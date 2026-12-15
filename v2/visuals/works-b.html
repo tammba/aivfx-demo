@@ -91,7 +91,7 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
 .b-aside{display:flex;align-items:center;gap:20px;flex-wrap:wrap;justify-content:flex-end}
 .b-aside p{font-family:var(--f-m);font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);white-space:nowrap}
 .b-aside p b{color:var(--ink);font-weight:400}
-.b-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(20px,2.8vh,30px) clamp(14px,1.5vw,22px)}
+.b-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(18px,2.4vh,26px) clamp(12px,1.3vw,18px)}
 .b-card{min-width:0;cursor:pointer;outline:none;display:flex;flex-direction:column}
 .b-media{position:relative;aspect-ratio:16/9;background:var(--bg2);overflow:hidden;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .b-media canvas{position:absolute;inset:0;width:100%;height:100%;transition:transform 1s var(--ease),filter .45s}
@@ -124,7 +124,7 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
  html.is-embed .wx-eyebrow{display:none}
  html.is-embed .b-head{padding-bottom:10px;margin-bottom:12px;align-items:center}
  html.is-embed .b-title{font-size:clamp(22px,2.1vw,30px);margin-top:0}
- html.is-embed .b-grid{flex:1 1 auto;min-height:0;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:10px 14px}
+ html.is-embed .b-grid{flex:1 1 auto;min-height:0;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:14px 14px}
  html.is-embed .b-card{min-height:0}
  html.is-embed .b-media{flex:1 1 0;min-height:0;aspect-ratio:auto}
  html.is-embed .b-info{padding-top:7px;gap:2px 8px}
@@ -362,7 +362,7 @@ WX.load().then(function(D){
   var topEffects=WX.MAIN_TAGS.map(function(k){return allEffects.find(function(e){return e.k===k})}).filter(Boolean);
   var effects=allEffects,cards=[];
   $('b-ne').textContent=allEffects.length;$('b-ns').textContent=D.shots.length;
-  $('b-reel2').innerHTML=(WX.isEmbed?'Показать все '+allEffects.length+' видов VFX / ':'Смотреть все ')+D.shots.length+' шотов <span class="arr">→</span>';
+  $('b-reel2').innerHTML=(WX.isEmbed?'Показать полный плеер · ':'Смотреть все ')+D.shots.length+' шотов <span class="arr">→</span>';
   effects.forEach(function(ef,i){
     var a=document.createElement('article');a.className='b-card';a.tabIndex=0;a.setAttribute('role','button');
     a.setAttribute('aria-label',ef.name+' — '+WX.shotsWord(ef.n)+', открыть');
