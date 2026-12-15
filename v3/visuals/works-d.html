@@ -206,8 +206,9 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
 var DEFAULT_MEDIA='../media/works/v1/';
 var DEFAULT_JSON='../v1/visuals/works.json';
 var DEFAULT_REEL='../v1/visuals/works.html?v=14#m=../../media/works/v1/&q=sd';
-var TAG_RU={creature:'Существа',anim:'Анимация',crowd:'Массовка',groom:'Шерсть и волосы',pyro:'Пиротехника',destr:'Разрушения',water:'Вода и шторм',magic:'Магия FX',particles:'Частицы',hard:'Техника и CG',env:'Окружение',fullcg:'Full CG'};
-var MAIN_TAGS=['pyro','hard','creature','env','fullcg','destr'];
+var TAG_EN={creature:'Creatures',anim:'Animation',crowd:'Crowds',groom:'Groom',pyro:'Pyro',destr:'Destruction',water:'Water',magic:'Magic FX',particles:'Particles',hard:'Hard Surface',env:'Environments',fullcg:'Full CG'};
+var TAG_RU=TAG_EN;
+var MAIN_TAGS=['creature','anim','crowd','groom','pyro','destr','water','magic','particles','hard','env','fullcg'];
 var FPS=12,FR=32;
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -271,7 +272,7 @@ function pad(n){return String(n).padStart(2,'0')}
 function tagsRu(list,max){return list.slice(0,max||9).map(function(t){return TAG_RU[t]||t}).join(' · ')}
 function el(tag,cls,html){var e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e}
 function mainTags(D){
-  var out=[{k:'all',ru:'Все',n:D.shots.length}];
+  var out=[{k:'all',ru:'All',en:'All',name:'All',n:D.shots.length}];
   MAIN_TAGS.forEach(function(k){var t=D.tags.find(function(x){return x.k===k});if(t)out.push(t)});
   return out;
 }
@@ -281,14 +282,22 @@ function load(){
   if(dataP)return dataP;
   dataP=fetch(JSON_URL).then(function(r){return r.json()}).then(function(d){
     var films=[],map=new Map();
-    d.shots.forEach(function(s){var f=map.get(s.film);if(!f){f={name:s.film,shots:[],tc:{},order:films.length};map.set(s.film,f);films.push(f)}f.shots.push(s);s.tags.forEach(function(t){f.tc[t]=(f.tc[t]||0)+1})});
-    films.forEach(function(f){f.tags=Object.keys(f.tc).sort(function(a,b){return f.tc[b]-f.tc[a]})});
-    films.sort(function(a,b){return b.shots.length-a.shots.length||a.order-b.order});
-    var shots=[];films.forEach(function(f,fi){f.i=fi;f.shots.forEach(function(s,si){s.f=f;s.si=si;s.gi=shots.length;shots.push(s)})});
-    var tags=d.tags.map(function(t){var k=t[0],en=t[1];var list=shots.filter(function(s){return s.tags.indexOf(k)>=0});return{k:k,ru:TAG_RU[k]||en,en:en,n:list.length,shots:list}}).sort(function(a,b){return b.n-a.n});
+    var shots=d.shots.map(function(s,gi){
+      var f=map.get(s.film);
+      if(!f){f={name:s.film,shots:[],tc:{},i:films.length};map.set(s.film,f);films.push(f)}
+      s.f=f;s.si=f.shots.length;s.gi=gi;f.shots.push(s);
+      s.tags.forEach(function(t){f.tc[t]=(f.tc[t]||0)+1});
+      return s;
+    });
+    films.forEach(function(f){f.tags=Object.keys(f.tc)});
+    var tags=d.tags.map(function(t){
+      var k=t[0],en=t[1];TAG_EN[k]=en;
+      var list=shots.filter(function(s){return s.tags.indexOf(k)>=0});
+      return{k:k,ru:en,en:en,name:en,n:list.length,shots:list};
+    }).filter(function(t){return t.n>0});
     var effects=tags.map(function(t,idx){
       var fset=[];t.shots.forEach(function(s){if(fset.indexOf(s.f.name)<0)fset.push(s.f.name)});
-      return{i:idx,k:t.k,name:t.ru,en:t.en,shots:t.shots,n:t.n,films:fset,filmsStr:fset.slice(0,3).join(' · ')};
+      return{i:idx,k:t.k,name:t.en,en:t.en,shots:t.shots,n:t.n,films:fset,filmsStr:fset.slice(0,3).join(' · ')};
     });
     return{films:films,shots:shots,tags:tags,effects:effects}});
   return dataP}
@@ -409,7 +418,7 @@ WX.load().then(function(D){
     onShot:function(i,s){
       var ef=D.effects.find(function(x){return x.k===cur});
       var ot=orderedTags(s),enStr=ot.map(function(k){return enMap[k]||k}).join(' · ');
-      $('d-k').innerHTML=(ef?ef.name+' · ':'Эффект · шот ')+'<b>'+WX.pad(i+1)+'</b> / '+WX.pad(list.length);
+      $('d-k').innerHTML=(ef?ef.name+' · ':'All · ')+'<b>'+WX.pad(i+1)+'</b> / '+WX.pad(list.length);
       $('d-h').textContent=WX.tagsRu(ot,2);
       $('d-tags').innerHTML='<b>'+s.f.name+'</b> · '+enStr;
       var t=$('d-title');t.classList.remove('d-swap');void t.offsetWidth;t.classList.add('d-swap');
@@ -438,11 +447,11 @@ WX.load().then(function(D){
     else{$('d-lg1').textContent=WX.shotsWord(list.length)+' · '+D.effects.length+' '+WX.plural(D.effects.length,'вид','вида','видов')+' VFX'}
     $('d-lg2').textContent='клик по кадру — перейти · колёсико — прокрутка ленты'}
   /* All 12 VFX effect tabs + All 67 */
-  var tabs=[{k:'all',name:'Все',n:D.shots.length}].concat(D.effects);
+  var tabs=[{k:'all',name:'All',n:D.shots.length}].concat(D.effects);
   tabs.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='wx-tab';b.setAttribute('role','tab');b.setAttribute('aria-selected',t.k==='all'?'true':'false');b.innerHTML=t.name+'<sup>'+t.n+'</sup>';
     b.onclick=function(){if(cur===t.k)return;cur=t.k;tabsEl.querySelectorAll('.wx-tab').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
-      list=cur==='all'?D.shots:D.shots.filter(function(s){return s.tags.indexOf(cur)>=0});timeline();pl.set(list,pickStart(list))};tabsEl.appendChild(b)});
-  var qi=pickStart(list);
+      list=cur==='all'?D.shots:D.shots.filter(function(s){return s.tags.indexOf(cur)>=0});timeline();pl.set(list,0,true)};tabsEl.appendChild(b)});
+  var qi=0;
   timeline();pl.set(list,qi,true);
   $('d-prev').onclick=function(){pl.prevShot()};$('d-next').onclick=function(){pl.next()};$('d-play').onclick=function(){pl.toggle()};
   $('d-th').addEventListener('keydown',function(e){if(e.key==='ArrowRight')pl.next();else if(e.key==='ArrowLeft')pl.prevShot();else if(e.key===' '){e.preventDefault();pl.toggle()}else if(e.key==='Enter')WX.lightbox().open(list,pl.i)});
