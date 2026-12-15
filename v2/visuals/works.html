@@ -1,0 +1,52 @@
+<!doctype html><html lang="ru"><meta charset="utf-8">
+<!-- Защитные настройки продублированы в странице: основная площадка (Яндекс Object Storage) не умеет
+     отдавать заголовки ответа. Политика должна совпадать с site/static/_headers (landing_page#25). -->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://static.cloudflareinsights.com https://eu-assets.i.posthog.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: blob: https://cdn.simpleicons.org; connect-src 'self' https://ai-vfx-concierge.ai-vfx.workers.dev https://d5ds4gp942hnhgrnkj18.7qsg961h.apigw.yandexcloud.net https://cloudflareinsights.com https://eu.i.posthog.com https://eu-assets.i.posthog.com; worker-src 'self' blob:; frame-src 'self' https://challenges.cloudflare.com; base-uri 'self'; form-action 'self'; object-src 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<script>/* замена frame-ancestors: в чужой рамке страница не показывается */try{if(window.top!==window.self&&window.top.location.origin!==window.location.origin)throw 0}catch(e){document.documentElement.style.display="none"}</script>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="data:,"><title>Проекты студии</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* Плеер работ: сверху ряд кнопок по типам работ, под ним кадр и лента превью, в самом низу строка с названием проекта. */
+:root{--ink:#fff;--text:#e5e5e5;--dim:#8a8a8a;--line:#2a2a2a;--amber:#F5B65D;--bar:46px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:transparent;color:var(--ink);overflow:hidden;overscroll-behavior:none;font:15px/1.3 'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+canvas{position:fixed;left:0;width:100%;display:block;touch-action:pan-y;background:#000}
+#hero{top:var(--bar);cursor:ew-resize}body.paused #hero{cursor:default}
+/* пауза: значок вспыхивает по центру кадра и гаснет, чтобы не закрывать картинку; пока стоим — метка в углу */
+.state{position:fixed;left:0;right:0;top:var(--bar);height:var(--hero,0px);display:grid;place-items:center;pointer-events:none;z-index:3}
+.state i{width:78px;height:78px;border-radius:50%;background:rgba(0,0,0,.58);border:1px solid rgba(255,255,255,.4);display:grid;place-items:center;color:#fff;opacity:0}
+.state i.flash{animation:flash .85s ease-out}
+.state .ic-play,.state i.is-play .ic-pause{display:none}.state i.is-play .ic-play{display:block}
+@keyframes flash{0%{opacity:0;transform:scale(.84)}16%{opacity:1;transform:scale(1)}62%{opacity:1}100%{opacity:0;transform:scale(1.1)}}
+.badge{position:fixed;left:12px;top:calc(var(--bar) + 12px);z-index:3;display:flex;align-items:center;gap:7px;padding:5px 9px;background:rgba(0,0,0,.62);border:1px solid var(--line);color:var(--text);font:10px/1.2 'Space Mono',monospace;letter-spacing:.1em;text-transform:uppercase;opacity:0;transition:opacity .2s;pointer-events:none}
+body.paused .badge{opacity:1}
+@media(prefers-reduced-motion:reduce){.state i.flash{animation:none}}#strip{bottom:0;cursor:grab}#strip:active{cursor:grabbing}
+.edge{position:fixed;inset:var(--bar) 0 0 0;border:1px solid var(--line);pointer-events:none;z-index:2}
+.bar{position:fixed;inset:0 0 auto 0;display:flex;flex-wrap:wrap;align-items:flex-start;gap:6px;padding-bottom:12px}
+.bar::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:rgba(0,0,0,.52);color:var(--text);font:11px/1.3 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;padding:8px 9px;white-space:nowrap;cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.chip:hover{border-color:var(--dim)}
+.chip[aria-pressed=true]{background:var(--amber);border-color:var(--amber);color:#000}
+.chip:focus-visible,.fs:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
+.foot{position:fixed;left:16px;right:16px;bottom:9px;z-index:3;display:flex;gap:18px;align-items:baseline;pointer-events:none;text-shadow:0 1px 6px #000,0 0 2px #000}
+.foot>*{pointer-events:auto}
+#film{font-size:15px;font-weight:500;color:var(--ink)}
+.mono{font:11px/1.3 'Space Mono',monospace;letter-spacing:.06em;color:var(--dim);font-variant-numeric:tabular-nums}
+.grow{flex:1}
+.fs{background:none;border:0;padding:2px;margin:-2px;cursor:pointer;color:var(--dim);display:grid;place-items:center;align-self:center}
+.fs:hover{color:var(--ink)}.fs[hidden]{display:none}
+.fs .fs-out,.fs.is-full .fs-in{display:none}.fs.is-full .fs-out{display:inline}
+.note{position:fixed;left:50%;top:calc(var(--bar) + 16px);transform:translateX(-50%);z-index:4;padding:7px 14px;background:rgba(0,0,0,.72);border:1px solid var(--line);font:11px/1.3 'Space Mono',monospace;letter-spacing:.06em;text-transform:uppercase;color:var(--text);opacity:0;transition:opacity .25s;pointer-events:none}
+.note.on{opacity:1}
+@media(max-width:620px){.bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.foot{left:12px;right:12px;gap:12px}#tc{display:none}}
+</style>
+<nav class="bar" id="tags" aria-label="Тип работ" lang="en"></nav>
+<canvas id="hero" aria-label="Текущий шот"></canvas><canvas id="strip" aria-label="Лента шотов"></canvas><div class="edge"></div>
+<div class="foot"><span id="film"></span><span class="mono" id="count"></span><span class="grow"></span><span class="mono" id="tc"></span><button class="fs" id="fs" type="button" aria-label="Во весь экран" title="Во весь экран"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path class="fs-in" d="M4 9V4h5M15 4h5v5M20 15v5h-5M9 20H4v-5"/><path class="fs-out" d="M9 4v5H4M20 9h-5V4M15 20v-5h5M4 15h5v5"/></svg></button></div>
+<div class="state" aria-hidden="true"><i id="state-ic"><svg class="ic-pause" viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg><svg class="ic-play" viewBox="0 0 24 24" width="30" height="30" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></i></div>
+<div class="badge" id="badge" aria-hidden="true"><svg viewBox="0 0 24 24" width="10" height="10" fill="currentColor"><rect x="5" y="4" width="5" height="16"/><rect x="14" y="4" width="5" height="16"/></svg>пауза</div>
+<div class="note" id="note" role="status"></div>
+<script type="module" src="works.js?v=12"></script></html>

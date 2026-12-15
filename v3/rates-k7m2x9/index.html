@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>AI-VFX — расценки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Oswald:wght@500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* V3: SpaceX / DNEG Anamorphic Rates — Pure Black #000 · Spectral White #F0F0FA · Oswald HUD headers · Zero neon noise */
+:root{
+  --bg:#000000;--surf:rgba(240,240,250,.03);--surf-h:rgba(240,240,250,.07);
+  --spec:#F0F0FA;--dim:rgba(240,240,250,.68);--mute:rgba(240,240,250,.44);
+  --line:rgba(240,240,250,.14);--line-2:rgba(240,240,250,.32);
+  --hud:'Oswald',sans-serif;--mono:'Space Mono',ui-monospace,monospace;--sans:'Inter',system-ui,sans-serif;
+  --pad:clamp(18px,4.5vw,72px);--w:1360px;--ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:#000;color:var(--spec);font:400 15px/1.52 var(--sans);-webkit-font-smoothing:antialiased;color-scheme:dark}
+html,body{overflow-x:clip}
+body{min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono,.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.top{position:sticky;top:0;z-index:20;height:66px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:0 var(--pad);background:rgba(0,0,0,.88);backdrop-filter:blur(10px);border-bottom:1px solid var(--line);
+  font-family:var(--hud);text-transform:uppercase}
+.logo{font-size:19px;font-weight:700;letter-spacing:.24em;color:var(--spec)}
+.logo i{display:none}
+.top .rate{font-size:13px;letter-spacing:.16em;color:var(--dim)}.top .rate b{color:var(--spec);font-weight:700}
+
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+section{padding:clamp(60px,8vw,104px) 0 0}
+section.first{padding-top:clamp(54px,7vw,88px)}
+
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px;padding-bottom:18px;border-bottom:1px solid var(--line)}
+.sec-head h2{font:700 clamp(32px,4.4vw,58px)/.96 var(--hud);letter-spacing:.04em;text-transform:uppercase;color:var(--spec)}
+.sec-head p{color:var(--dim);max-width:440px;font-size:14.5px;line-height:1.5}
+.sec-head p.two span{display:block}
+
+/* SPACEX / DNEG ANAMORPHIC SHOT SCENES: 1st shot = full-width widescreen cinema scene with dense scrim, 2nd & 3rd = clean unobstructed 16:9 frames + dark HUD panel below! */
+.zone{padding:0;margin-top:56px}.zone:first-child{margin-top:0}
+.tier{margin-top:64px}.tier:first-child{margin-top:0}
+.tier-h{display:flex;align-items:center;gap:12px;margin-bottom:20px;font:600 13px/1 var(--hud);letter-spacing:.22em;text-transform:uppercase;color:var(--dim)}
+.tier-h b{width:18px;height:2px;background:var(--spec);color:transparent;overflow:hidden;display:inline-block}
+.cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.card{position:relative;display:flex;flex-direction:column;text-align:left;background:#07080B;border:1px solid var(--line);overflow:hidden;
+  transition:border-color .2s var(--ease)}
+.card:hover{border-color:var(--spec)}
+.thumb{position:relative;width:100%;aspect-ratio:16/9.5;overflow:hidden;background:#050507;border-bottom:1px solid var(--line)}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .55s var(--ease)}
+.card:hover .thumb img{transform:scale(1.035)}
+.cbody{position:relative;z-index:2;padding:24px 26px 26px;display:flex;flex-direction:column;justify-content:space-between;gap:16px;flex:1}
+
+/* Full-width flagship 1st shot in every tier: cinematic overlay with dense bottom scrim */
+.card:nth-child(3n+1){grid-column:1 / -1;display:block;min-height:470px}
+.card:nth-child(3n+1) .thumb{position:absolute;inset:0;height:100%;aspect-ratio:auto;border-bottom:0}
+.card:nth-child(3n+1) .thumb::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.58) 0%,rgba(0,0,0,.52) 42%,rgba(0,0,0,.96) 100%),linear-gradient(90deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,0) 100%)}
+.card:nth-child(3n+1) .cbody{min-height:470px;justify-content:flex-end;padding:clamp(28px,3.5vw,44px);text-shadow:0 2px 14px rgba(0,0,0,.85)}
+.card:nth-child(3n+1) .ctitle{font-size:clamp(30px,3.2vw,48px)}
+
+.ctitle{font-family:var(--hud);color:var(--spec);font-weight:700;font-size:clamp(22px,2vw,30px);line-height:1.04;letter-spacing:.03em;text-transform:uppercase}
+.cmeta{font:500 12px/1 var(--mono);color:rgba(240,240,250,.82);margin-top:8px;text-transform:uppercase;letter-spacing:.1em}
+.cscope{display:block;margin-top:8px;font-size:14px;line-height:1.52;color:rgba(240,240,250,.84);max-width:58ch}
+.cprice{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px 16px;margin-top:auto;padding-top:16px;border-top:1px solid rgba(240,240,250,.22)}
+.cprice .a{font:700 clamp(22px,1.9vw,28px)/1 var(--mono);color:var(--spec);white-space:nowrap}
+.cprice .pill{font:600 12px/1 var(--hud);letter-spacing:.14em;color:#000;background:var(--spec);padding:6px 11px;border-radius:0}
+.cprice .c{width:100%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;font:400 12.5px/1 var(--mono);color:rgba(240,240,250,.82)}
+.ccta{display:inline-flex;align-items:center;padding:9px 18px;border-radius:32px;background:rgba(240,240,250,.14);border:1px solid rgba(240,240,250,.48);
+  font:600 11.5px/1 var(--hud);letter-spacing:.16em;text-transform:uppercase;color:var(--spec);backdrop-filter:blur(6px)}
+.card:hover .ccta{background:var(--spec);color:#000;border-color:var(--spec)}
+
+/* Tables — monochrome telemetry */
+.stack{border:1px solid var(--line);background:var(--surf)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 170px 150px 84px;gap:20px;align-items:center;padding:20px 24px;border-top:1px solid var(--line)}
+.srow:first-child{border-top:0}
+.srow.h{padding:12px 24px;font:600 11.5px/1 var(--hud);letter-spacing:.18em;text-transform:uppercase;color:var(--mute)}
+.sname{color:var(--spec);font-weight:500;font-size:16px}
+.ssub{color:var(--dim);font-size:13.5px;margin-top:4px}
+.sser{font:400 11px/1.3 var(--mono);color:var(--mute);margin-top:6px}
+.pa{font:700 19px/1 var(--mono);color:var(--spec);text-align:right;white-space:nowrap}
+.pc{font:400 14.5px/1 var(--mono);color:var(--dim);text-align:right;white-space:nowrap}
+.sh{display:block;margin-top:5px;font:400 11px/1 var(--mono);color:var(--mute);text-align:right}
+.save{justify-self:end;font:600 12px/1 var(--hud);letter-spacing:.1em;color:#000;background:var(--spec);padding:6px 9px;border-radius:0}
+.r{text-align:right}
+
+.cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cgroup{border:1px solid var(--line);background:var(--surf);padding:22px 24px 10px}
+.cgroup h3{font:600 15px/1.2 var(--hud);letter-spacing:.14em;text-transform:uppercase;color:var(--spec);margin-bottom:14px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 114px 114px;gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.crow.h{align-items:end;font:500 10.5px/1.3 var(--hud);letter-spacing:.16em;text-transform:uppercase;color:var(--mute);padding:8px 0}
+.crow .u{display:block;font:400 11px/1.3 var(--mono);color:var(--mute);margin-top:3px}
+.crow .vc{font:400 13px/1 var(--mono);color:var(--dim);text-align:right;white-space:nowrap}
+.crow .va{font:700 13px/1 var(--mono);color:var(--spec);text-align:right;white-space:nowrap}
+
+.notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);background:var(--surf)}
+.note{padding:24px;border-left:1px solid var(--line)}.note:first-child{border-left:0}
+.note b{display:block;color:var(--spec);font:600 13px/1.3 var(--hud);letter-spacing:.16em;text-transform:uppercase;margin-bottom:10px}
+.note p{color:var(--dim);font-size:13.5px;line-height:1.55}
+.note .num{color:var(--spec)}
+
+footer{margin-top:clamp(64px,8vw,112px);border-top:1px solid var(--line);padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));
+  display:flex;justify-content:space-between;gap:16px;font:500 12px/1 var(--hud);letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+footer a{color:var(--dim)}footer a:hover{color:var(--spec)}
+
+/* SpaceX HUD Modal */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.82);backdrop-filter:blur(8px);opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.sheet{position:fixed;z-index:41;left:50%;top:50%;width:min(1080px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;
+  background:#050508;color:var(--spec);border:1px solid var(--line-2);
+  transform:translate(-50%,-48%) scale(.98);opacity:0;pointer-events:none;transition:transform .28s var(--ease),opacity .22s var(--ease)}
+body.open .scrim{opacity:1;pointer-events:auto}
+body.open .sheet{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+body.open{overflow:hidden}
+.sh-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 22px;background:#050508;border-bottom:1px solid var(--line)}
+.sh-top h3{font:600 18px/1.2 var(--hud);letter-spacing:.1em;text-transform:uppercase}
+.x{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line-2);border-radius:50%;color:var(--spec)}
+.x:hover{background:var(--spec);color:#000}
+.sh-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px;padding:24px 22px 28px}
+.view{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;border:1px solid var(--line);touch-action:pan-y;user-select:none;cursor:ew-resize}
+.view.still{cursor:default}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.view .bef{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.view .ln{position:absolute;top:0;bottom:0;left:50%;width:1px;background:var(--spec)}
+.view .kn{position:absolute;top:50%;left:50%;width:36px;height:36px;transform:translate(-50%,-50%);border-radius:50%;background:var(--spec);color:#000;display:grid;place-items:center;font:700 13px/1 var(--mono)}
+.tag{position:absolute;top:10px;font:600 10.5px/1 var(--hud);letter-spacing:.14em;text-transform:uppercase;padding:5px 8px;background:rgba(0,0,0,.76);color:var(--spec);border:1px solid var(--line)}
+.tag.l{left:10px}.tag.r{right:10px}
+.facts{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+.facts .m{font:400 11.5px/1 var(--mono);color:var(--mute)}.facts p{color:var(--dim);font-size:14.5px;line-height:1.58}
+.flag{font-size:13px;color:var(--dim);padding:12px 14px;border-left:2px solid var(--spec);background:var(--surf)}
+.flag b{color:var(--spec);font-weight:500}
+
+.seg{display:inline-flex;border:1px solid var(--line-2);border-radius:32px;padding:3px;margin-bottom:18px}
+.seg button{padding:8px 16px;font:600 11.5px/1 var(--hud);letter-spacing:.14em;text-transform:uppercase;color:var(--dim);border-radius:32px}
+.seg button.on{background:var(--spec);color:#000}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:8px;border:1px solid var(--line)}
+.kpi{padding:14px 16px;border-left:1px solid var(--line)}.kpi:first-child{border-left:0}
+.kpi .v{font:700 22px/1 var(--mono);color:var(--spec)}.kpi small{font-size:.6em;color:var(--dim)}
+.kpi .k{margin-top:8px;font:500 11px/1.2 var(--hud);letter-spacing:.16em;text-transform:uppercase;color:var(--mute)}
+.ops{margin-top:16px}.op{border-top:1px solid var(--line)}
+.op summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto 128px;gap:12px;align-items:baseline;padding:10px 0;cursor:pointer;font-size:14px}
+.op summary::-webkit-details-marker{display:none}
+.op summary .t{font:400 11.5px/1 var(--mono);color:var(--mute);white-space:nowrap}
+.op summary .p{font:700 13px/1 var(--mono);color:var(--spec);text-align:right;white-space:nowrap}
+.op p{padding:0 0 12px 0;color:var(--dim);font-size:13px}
+.total{display:grid;grid-template-columns:minmax(0,1fr) auto 128px;gap:12px;align-items:baseline;padding:14px 0 0;border-top:1px solid var(--line-2);font:700 13px/1 var(--mono);color:var(--spec)}
+.total .p{text-align:right;font-size:16px;white-space:nowrap}
+.alt{margin-top:14px;font:400 12px/1.5 var(--mono);color:var(--dim)}.alt b{color:var(--spec);font-weight:700}
+
+@media (max-width:980px){
+  .cards{grid-template-columns:1fr}.card,.card:nth-child(3n+1){min-height:360px}
+  .srow{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}.srow.h{display:none}
+  .srow .pc,.srow .save{grid-column:1/3}.srow .pa{grid-column:2;grid-row:1}.srow .pc{text-align:left}
+  .srow .save{justify-self:start}.srow .pc::before{content:"классический CG ";color:var(--mute)}
+  .cards{grid-template-columns:repeat(2,minmax(0,1fr))}.cat-grid{grid-template-columns:1fr}
+  .notes{grid-template-columns:repeat(2,minmax(0,1fr))}.note:nth-child(3){border-left:0}.note:nth-child(n+3){border-top:1px solid var(--line)}
+  .sh-body{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .cards,.notes{grid-template-columns:1fr}.note{border-left:0!important;border-top:1px solid var(--line)}.note:first-child{border-top:0}
+  .crow{grid-template-columns:1fr 1fr}.crow.h{display:none}.crow>span:first-child{grid-column:1/3}
+  .crow .vc,.crow .va{text-align:left}
+  .crow .vc::before{content:"КЛАССИЧЕСКИЙ CG";display:block;font:500 10.5px/1.3 var(--hud);letter-spacing:.12em;color:var(--mute);margin-bottom:4px}
+  .crow .va::before{content:"AI-ПАЙПЛАЙН";display:block;font:500 10.5px/1.3 var(--hud);letter-spacing:.12em;color:var(--mute);margin-bottom:4px}
+  .sheet{left:0;right:0;top:12px;bottom:0;width:100%;max-height:none;transform:translateY(100%)}
+  body.open .sheet{transform:translateY(0)}
+  footer{flex-direction:column}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html"><i>●</i> AI-VFX <span style="opacity:.82;font-weight:500;margin-left:12px;font-size:11px;letter-spacing:.08em;">← НА ГЛАВНУЮ</span></a>
+  <div class="rate"><span>Ставка </span><b>25 000 ₽</b> / смена</div>
+</header>
+
+<main class="wrap">
+  <section id="shots" class="first">
+    <div class="sec-head">
+      <h2>СКОЛЬКО СТОИТ ШОТ</h2>
+      <p class="two"><span>Нажмите на любой шот — внутри шторка «До / После»</span><span>и детальная смета в сравнении с классическим CG.</span></p>
+    </div>
+    <div id="tiers"></div>
+  </section>
+
+  <section id="ai">
+    <div class="sec-head">
+      <h2>AI-пайплайн: цены за шот</h2>
+      <p>Та же задача в классическом CG — для сравнения.</p>
+    </div>
+    <div class="stack" id="stack"></div>
+  </section>
+
+  <section id="ops">
+    <div class="sec-head">
+      <h2>Отдельные работы</h2>
+      <p>Цена за шот.</p>
+    </div>
+    <div class="cat-grid" id="catalog"></div>
+  </section>
+
+  <section id="extra">
+    <div class="sec-head">
+      <h2>Что считается отдельно</h2>
+    </div>
+    <div class="notes">
+      <div class="note"><b>Серии</b><p>Блок шотов на одном сетапе — скидка до <span class="num">50%</span> на рутине и фонах, до <span class="num">30–35%</span> на гибридных 3D FX.</p></div>
+      <div class="note"><b>Разовые ассеты и R&amp;D</b><p>Персонажи, мастер-сетапы, солверы. Оплачиваются один раз и делятся на все шоты сцены.</p></div>
+      <div class="note"><b>Рендер-ферма</b><p>Машинное время тяжёлых симуляций и рендера — по ТЗ. В 4K время растёт в <span class="num">3–4×</span>.</p></div>
+      <div class="note"><b>AI-вычисления</b><p>До <span class="num">3</span> дублей входят в цену. Дополнительные перегенерации и апскейл 4K (<span class="num">×1,3</span>) — отдельно.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <span>AI-VFX STUDIO · NDA</span>
+  <a href="../index.html">AI-VFX.COM</a>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" tabindex="-1">
+  <div class="sh-top"><h3 id="shTitle"></h3><button class="x" id="shClose" aria-label="Закрыть">✕</button></div>
+  <div class="sh-body">
+    <div>
+      <div class="view" id="view">
+        <img id="iA" alt="">
+        <div class="bef" id="bef"><img id="iB" alt=""></div>
+        <div class="ln" id="ln"></div><div class="kn" id="kn">↔</div>
+        <span class="tag l" id="tagL"></span><span class="tag r" id="tagR"></span>
+      </div>
+      <div class="facts" id="facts"></div>
+    </div>
+    <div>
+      <div class="seg" id="seg"><button data-m="ai" class="on">AI-пайплайн</button><button data-m="classic">Классический CG</button></div>
+      <div class="kpis" id="kpis"></div>
+      
+      <div class="ops" id="opsList"></div>
+      <div class="alt" id="alt"></div>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+const D = window.RATES, SHIFT = 25000, HOUR = SHIFT / 8;
+const CAT = Object.fromEntries(D.cats.map(c => [c.id, c]));
+const COL = { cyan:'#5DDDF5', amber:'#F5B65D', violet:'#b478dc', red:'#D71921', grey:'#e5e5e5' };
+// цвета этапов — в палитре сайта
+const CATCOL = { prep:'#555', track:'#5DDDF5', roto:'#e8606f', key:'#2BA84A', cleanup:'#F5B65D', fx:'#b478dc', ai_gen:'#9ff0ff', comp:'#e5e5e5', qc:'#333' };
+const TIERS = [
+  { t:0, name:'AI и гибрид', col:'#F0F0FA' },
+  { t:1, name:'Простые шоты', col:'#B4BAC8' },
+  { t:2, name:'Сложные шоты', col:'#D4D8E4' },
+  { t:3, name:'CG и большие эффекты', col:'#F0F0FA' },
+];
+const tierCol = t => TIERS[t].col;
+const $ = id => document.getElementById(id);
+const rub = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
+const pl = (n, a, b, c) => { const x = Math.abs(n) % 100, y = x % 10; return x > 10 && x < 20 ? c : y > 1 && y < 5 ? b : y === 1 ? a : c; };
+const sn = s => { const r = Math.round(s * 100) / 100; return Number.isInteger(r) ? String(r) : (Math.abs(r * 10 - Math.round(r * 10)) < .05 ? r.toFixed(1) : r.toFixed(2)).replace('.', ','); };
+const sw = s => { const r = Math.round(s * 100) / 100; return Number.isInteger(r) ? `${r} ${pl(r, 'смена', 'смены', 'смен')}` : `${sn(r)} смены`; };
+const tm = m => { m = Math.round(m); if (m >= 480) return sw(m / 480); const h = Math.floor(m / 60), mm = m % 60; return h ? (mm ? `${h} ч ${mm} мин` : `${h} ч`) : `${mm} мин`; };
+const stats = (s, mode) => {
+  const mins = s.ops.map(o => mode === 'ai' ? o.ma : o.mc), tot = mins.reduce((a, b) => a + b, 0), cost = tot / 60 * HOUR;
+  return { mins, tot, cost, shifts: tot / 480, perSec: cost / s.dur, perFrame: cost / s.frames };
+};
+const secs = d => (Math.round(d * 10) / 10).toString().replace('.', ',') + ' сек';
+const save = (a, c) => Math.round((1 - a / c) * 100);
+
+/* 01 — AI stack */
+$('stack').innerHTML = `<div class="srow h"><span>Работа</span><span class="r">AI-пайплайн</span><span class="r">Классический CG</span><span class="r">Разница</span></div>` +
+  D.aiStack.map(it => {
+    const f = it.from ? 'от ' : '';
+    return `<div class="srow">
+      <div><div class="sname">${it.name}</div><div class="ssub">${it.sub}</div><div class="sser">Серия: ${it.series.replace(/^серия |^блок /,'')}</div></div>
+      <div class="pa">${f}${rub(it.sa * SHIFT)}<span class="sh">${f}${sw(it.sa)}</span></div>
+      <div class="pc">${f}${rub(it.sc * SHIFT)}<span class="sh">${f}${sw(it.sc)}</span></div>
+      <span class="save">−${save(it.sa, it.sc)}%</span>
+    </div>`;
+  }).join('');
+
+/* 02 — shots */
+const tierHtml = T => {
+  const list = D.shots.map((s, i) => ({ s, i })).filter(x => x.s.tier === T.t);
+  return `<div class="tier" style="--tc:${T.col}">
+    <div class="tier-h"><b>●</b>${T.name}</div>
+    <div class="cards">${list.map(({ s, i }) => {
+      const a = stats(s, 'ai'), c = stats(s, 'classic'), f = s.custom ? 'от ' : '';
+      return `<button class="card" data-i="${i}" style="--tc:${T.col}">
+        <div class="thumb"><img src="${s.after || s.img}" alt="" loading="lazy" decoding="async"></div>
+        <div class="cbody">
+          <div><div class="ctitle">${s.title}</div><div class="cmeta">${secs(s.dur)} · ${sw(a.shifts)}</div><span class="cscope">${s.task_scope}</span></div>
+          <div class="cprice"><span class="a">${f}${rub(a.cost)}</span><b class="pill">−${save(a.cost, c.cost)}%</b><span class="c"><span>классический CG ${f}${rub(c.cost)}</span><span class="ccta">До / После и смета →</span></span></div>
+        </div>
+      </button>`;
+    }).join('')}</div>
+  </div>`;
+};
+$('tiers').innerHTML = `<div class="zone ai">${TIERS.filter(T => T.t === 0).map(tierHtml).join('')}</div>
+  <div class="zone cl">${TIERS.filter(T => T.t > 0).map(tierHtml).join('')}</div>`;
+
+/* 03 — catalog */
+$('catalog').innerHTML = D.catalog.map(g => `<div class="cgroup">
+  <h3>${g.group.replace(/\s*\(.*\)$/, '')}</h3>
+  <div class="crow h"><span>Операция</span><span class="r">Классический<br>CG</span><span class="r">AI</span></div>
+  ${g.items.map(it => {
+    const f = it.from ? 'от ' : '', u = it.unit === 'за шот' ? '' : `<span class="u">${it.unit}</span>`;
+    return `<div class="crow"><span>${it.name}${u}</span><span class="vc">${f}${rub(it.mc / 60 * HOUR)}</span><span class="va">${f}${rub(it.ma / 60 * HOUR)}</span></div>`;
+  }).join('')}
+</div>`).join('');
+
+/* sheet */
+let cur = null, mode = 'ai', lastFocus = null;
+function renderSheet() {
+  const s = D.shots[cur], col = tierCol(s.tier), f = s.custom ? 'от ' : '';
+  const k = s.custom ? '<small>от</small> ' : '';
+  const st = stats(s, mode), other = stats(s, mode === 'ai' ? 'classic' : 'ai');
+  $('sheet').style.setProperty('--tc', col);
+  $('kpis').innerHTML = `
+    <div class="kpi"><div class="v">${k}${rub(st.cost)}</div><div class="k">${sw(st.shifts)}</div></div>
+    <div class="kpi"><div class="v">${k}${rub(st.perSec)}</div><div class="k">за секунду</div></div>`;
+  $('opsList').innerHTML = s.ops.map((o, i) => st.mins[i] > 0 ? `<details class="op">
+      <summary><span class="n">${o.name}</span><span class="t">${tm(st.mins[i])}</span><span class="p">${rub(st.mins[i] / 60 * HOUR)}</span></summary>
+      <p>${o.note}</p></details>` : '').join('') +
+    `<div class="total"><span>Итого</span><span>${f}${sw(st.shifts)}</span><span class="p">${k}${rub(st.cost)}</span></div>`;
+  const pct = mode === 'ai' ? save(st.cost, other.cost) : save(other.cost, st.cost);
+  $('alt').innerHTML = mode === 'ai'
+    ? `<span class="n">Классический CG: ${f}${rub(other.cost)}</span> · <span class="n">${sw(other.shifts)}</span> · <span class="n">AI дешевле на <b>${pct}%</b></span>`
+    : `<span class="n">AI-пайплайн: ${f}${rub(other.cost)}</span> · <span class="n">${sw(other.shifts)}</span> · <span class="n">дешевле на <b>${pct}%</b></span>`;
+  const farm = s.needsFarm || (s.classicNeedsFarm && mode === 'classic');
+  $('facts').innerHTML = `<div class="m">${secs(s.dur)}</div>
+    <p>${s.task_scope}</p>
+    ${s.oneoff ? `<div class="flag" style="--fc:var(--violet)"><b>+ ${rub(s.oneoff.shifts * SHIFT)} разово</b> · ${sw(s.oneoff.shifts)}. ${s.oneoff.desc.split(':')[0]}. Делится на все шоты сцены.</div>` : ''}
+    ${farm ? `<div class="flag" style="--fc:var(--amber)"><b>Рендер-ферма</b> считается отдельно по ТЗ.</div>` : ''}
+    ${s.custom ? `<div class="flag"><b>Цена «от»</b> — точная после ТЗ.</div>` : ''}`;
+}
+function setWipe(p) {
+  p = Math.max(0, Math.min(100, p));
+  $('bef').style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+  $('ln').style.left = $('kn').style.left = p + '%';
+}
+// iOS не держит фон через overflow:hidden — закрепляем body на месте и возвращаем прокрутку при закрытии
+let lockedY = 0;
+function lockScroll() {
+  if (document.body.style.position === 'fixed') return;
+  lockedY = window.scrollY;
+  Object.assign(document.body.style, { position: 'fixed', top: -lockedY + 'px', left: '0', right: '0' });
+}
+function unlockScroll() {
+  if (document.body.style.position !== 'fixed') return;
+  Object.assign(document.body.style, { position: '', top: '', left: '', right: '' });
+  window.scrollTo(0, lockedY);
+}
+function openShot(i, from) {
+  cur = i; mode = 'ai'; lastFocus = from || document.activeElement;
+  const s = D.shots[i], w = !!s.before;
+  $('shTitle').textContent = s.title;
+  $('iA').src = w ? s.after : s.img;
+  if (w) $('iB').src = s.before;
+  $('view').classList.toggle('still', !w);
+  ['bef', 'ln', 'kn', 'tagL'].forEach(id => $(id).style.display = w ? '' : 'none');
+  $('tagL').textContent = w ? s.tagL : '';
+  $('tagR').textContent = w ? s.tagR : (s.still || '');
+  $('tagR').style.display = $('tagR').textContent ? '' : 'none';
+  setWipe(50);
+  $('seg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+  renderSheet();
+  lockScroll();
+  document.body.classList.add('open');
+  $('sheet').scrollTop = 0;
+  $('sheet').focus({ preventScroll: true });
+  history.replaceState(null, '', '#' + s.id);
+}
+function closeShot() {
+  document.body.classList.remove('open');
+  unlockScroll();
+  history.replaceState(null, '', location.pathname);
+  if (lastFocus) lastFocus.focus({ preventScroll: true });
+}
+document.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => openShot(+c.dataset.i, c)));
+$('scrim').onclick = closeShot; $('shClose').onclick = closeShot;
+addEventListener('keydown', e => {
+  if (!document.body.classList.contains('open')) return;
+  if (e.key === 'Escape') closeShot();
+  if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !$('view').classList.contains('still') && document.activeElement !== null) {
+    const cur = parseFloat($('ln').style.left) || 50; setWipe(cur + (e.key === 'ArrowLeft' ? -5 : 5));
+  }
+});
+$('seg').querySelectorAll('button').forEach(b => b.onclick = () => {
+  mode = b.dataset.m; $('seg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); renderSheet();
+});
+
+// до/после: шторка идёт за пальцем 1:1, с захватом указателя
+const v = $('view');
+v.addEventListener('pointerdown', e => {
+  if (v.classList.contains('still')) return;
+  v.setPointerCapture(e.pointerId); v.classList.add('drag');
+  const r = v.getBoundingClientRect(); setWipe((e.clientX - r.left) / r.width * 100);
+});
+v.addEventListener('pointermove', e => {
+  if (!v.hasPointerCapture(e.pointerId)) return;
+  const r = v.getBoundingClientRect(); setWipe((e.clientX - r.left) / r.width * 100);
+});
+['pointerup', 'pointercancel'].forEach(t => v.addEventListener(t, () => v.classList.remove('drag')));
+
+// телефон: рамка шота проявляется по мере того, как он подходит к центру экрана, и гаснет, когда уходит
+if (matchMedia('(hover: none)').matches) {
+  const cards = [...document.querySelectorAll('.card')];
+  let ticking = false;
+  const fade = () => {
+    ticking = false;
+    const mid = innerHeight / 2;
+    for (const c of cards) {
+      const r = c.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > innerHeight + 200) { c.style.setProperty('--f', 0); continue; }
+      const d = Math.abs((r.top + r.bottom) / 2 - mid) / (r.height * .75);   // 0 — в центре, 1 — ушёл на ~¾ высоты
+      const x = Math.max(0, 1 - d);
+      c.style.setProperty('--f', (x * x * (3 - 2 * x)).toFixed(3));
+    }
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(fade); } }, { passive: true });
+  addEventListener('resize', fade);
+  fade();
+}
+
+// прямая ссылка на шот: #s22
+const h = location.hash.slice(1), hi = D.shots.findIndex(s => s.id === h);
+if (hi >= 0) openShot(hi);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AI-VFX — 3 полные версии сайта (Главная + Прайс)</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: #0A0B0E; color: #F2F3F5; font-family: 'Inter', system-ui, sans-serif; }
+.bar {
+  height: 56px; padding: 0 16px; background: #111318; border-bottom: 1px solid #262A34;
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: nowrap;
+}
+.grp { display: flex; align-items: center; gap: 6px; overflow-x: auto; scrollbar-width: none; }
+.grp::-webkit-scrollbar { display: none; }
+.btn {
+  background: #1B1E26; border: 1px solid #2C303C; color: #B8BDC9;
+  padding: 7px 13px; border-radius: 6px; font-size: 12px; font-weight: 500;
+  cursor: pointer; white-space: nowrap; transition: background .15s, color .15s, border-color .15s;
+}
+.btn:hover { color: #fff; border-color: #4E5568; }
+.btn.is-on { background: #1C5BFF; border-color: #1C5BFF; color: #fff; }
+.page-btn.is-on { background: #F2F3F5; border-color: #F2F3F5; color: #0B0C0E; font-weight: 600; }
+iframe { width: 100%; height: calc(100% - 56px); border: 0; display: block; background: #000; }
+</style>
+</head>
+<body>
+<div class="bar">
+  <div class="grp" id="ver-grp">
+    <button class="btn is-on" data-v="v1">01 · T-VFX Deck</button>
+    <button class="btn" data-v="v2">02 · Runway Cinema</button>
+    <button class="btn" data-v="v3">03 · SpaceX / DNEG</button>
+  </div>
+  <div class="grp" id="page-grp">
+    <button class="btn page-btn is-on" data-p="index.html">Главная /</button>
+    <button class="btn page-btn" data-p="rates-k7m2x9/index.html">Прайс /rates-k7m2x9/</button>
+  </div>
+</div>
+<iframe id="frame" src="v1/index.html" title="Превью версии сайта"></iframe>
+<script>
+let curV = 'v1', curP = 'index.html';
+const frame = document.getElementById('frame');
+function sync() { frame.src = `${curV}/${curP}`; }
+document.querySelectorAll('#ver-grp .btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#ver-grp .btn').forEach(x => x.classList.remove('is-on'));
+  b.classList.add('is-on'); curV = b.dataset.v; sync();
+}));
+document.querySelectorAll('#page-grp .btn').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#page-grp .btn').forEach(x => x.classList.remove('is-on'));
+  b.classList.add('is-on'); curP = b.dataset.p; sync();
+}));
+</script>
+</body>
+</html>

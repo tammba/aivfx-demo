@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<title>AI-VFX — расценки</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800;900&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* V1: T-VFX Cinema Deck Rates — DARK EDITION (Deep Black #050608 · Graphite #111319 42/58 Splits · Electric Blue #1C5BFF) */
+:root{
+  --bg:#050608;--white:#111319;--black:#000000;--ink:#F5F7FA;--dim:#A6AEBC;--mute:#7A8294;
+  --line:#222631;--line-2:#323848;--blue:#1C5BFF;--blue-lit:#4B85FF;--blue-h:#0D47DA;
+  --mono:'Space Mono',ui-monospace,monospace;--sans:'Montserrat',system-ui,sans-serif;
+  --pad:clamp(20px,5vw,84px);--w:1440px;--ease:cubic-bezier(.22,.61,.36,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);font:400 15px/1.55 var(--sans);-webkit-font-smoothing:antialiased;color-scheme:dark}
+html,body{overflow-x:clip}
+body{min-height:100vh}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+.mono,.num{font-family:var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
+
+.top{position:sticky;top:0;z-index:20;height:62px;display:flex;align-items:center;justify-content:space-between;gap:16px;
+  padding:0 var(--pad);background:#000;color:#fff;border-bottom:1px solid #1E2026;
+  font:700 11px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+.logo{color:#fff;font-weight:800;font-size:13px;letter-spacing:.18em;display:inline-flex;align-items:center}
+.logo i{display:none}
+.top .rate{color:rgba(255,255,255,.72);font-weight:600}
+.top .rate b{color:#fff;font-weight:800;margin-left:4px}
+
+.wrap{max-width:var(--w);margin:0 auto;padding:0 var(--pad)}
+section{padding:clamp(56px,7vw,96px) 0 0}
+section.first{padding-top:0}
+
+/* T-VFX dark top cover matching Homepage V1 */
+.rates-hero{background:#000;color:#fff;padding:clamp(44px,6vw,74px) 0 clamp(40px,5vw,64px);margin-bottom:clamp(40px,5vw,64px)}
+.rates-hero-in{max-width:var(--w);margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:1.15fr .85fr;gap:36px;align-items:end}
+.rates-hero .kicker{color:#4B85FF;font:800 12px/1 var(--sans);letter-spacing:.22em;text-transform:uppercase;margin-bottom:20px}
+.rates-hero h1{font:900 clamp(38px,5.2vw,76px)/.94 var(--sans);letter-spacing:-.03em;text-transform:uppercase;color:#fff}
+.rates-hero h1 span{display:block;color:#8E93A0}
+.rates-hero p{color:rgba(255,255,255,.8);font-size:15.5px;max-width:46ch;line-height:1.6}
+
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:36px}
+.sec-head h2{font:900 clamp(26px,3.4vw,46px)/1 var(--sans);color:var(--ink);letter-spacing:-.025em;text-transform:uppercase}
+.sec-head p{color:var(--dim);max-width:460px;font-size:15px}
+.sec-head p.two span{display:block}
+
+/* LARGE EDITORIAL T-VFX SHOT LAYOUT (Zero tiny tiles!) */
+.zone{padding:0;margin-top:52px;background:none}.zone:first-child{margin-top:0}
+.tier{margin-top:56px}.tier:first-child{margin-top:0}
+.tier-h{display:flex;align-items:center;gap:12px;margin-bottom:22px;font:800 12px/1 var(--sans);letter-spacing:.18em;text-transform:uppercase;color:var(--ink)}
+.tier-h b{display:inline-block;width:7px;height:7px;background:var(--tc,var(--ink));color:transparent;overflow:hidden}
+
+/* Zone AI (tier 0): EVERY shot is a full-width 42/58 T-VFX Gallery Split (exactly like Slides 6 & 8 of Christine's PDF!) */
+.zone.ai .cards{display:grid;grid-template-columns:1fr;gap:24px}
+.zone.ai .card{display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);min-height:380px;background:var(--white);border:1px solid var(--line);border-radius:0;text-align:left;transition:border-color .2s}
+.zone.ai .card:hover{border-color:var(--blue)}
+.zone.ai .thumb{order:2;aspect-ratio:auto;min-height:380px;height:100%}
+.zone.ai .cbody{order:1;padding:clamp(28px,3.5vw,44px);display:flex;flex-direction:column;justify-content:space-between;gap:20px}
+.zone.ai .ctitle{font-size:clamp(22px,2.2vw,30px);font-weight:900;text-transform:uppercase;letter-spacing:-.02em;line-height:1.08;color:var(--ink)}
+.zone.ai .cscope{display:block;margin-top:14px;font-size:14.5px;line-height:1.6;color:var(--dim);max-width:44ch}
+
+/* Classic tiers: Large 2-column magazine cards + 3rd card spans full width as a 42/58 split (NO gaps, NO tiny tiles!) */
+.zone.cl .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px}
+.zone.cl .card{display:flex;flex-direction:column;text-align:left;background:var(--white);border:1px solid var(--line);border-radius:0;transition:border-color .2s}
+.zone.cl .card:hover{border-color:var(--blue)}
+.zone.cl .card:nth-child(3n){grid-column:1 / -1;display:grid;grid-template-columns:minmax(0,42fr) minmax(0,58fr);min-height:340px}
+.zone.cl .card:nth-child(3n) .thumb{order:2;aspect-ratio:auto;height:100%;min-height:340px}
+.zone.cl .card:nth-child(3n) .cbody{order:1;padding:clamp(26px,3vw,40px)}
+.zone.cl .card:nth-child(3n) .ctitle{font-size:clamp(20px,2vw,26px)}
+
+.thumb{position:relative;aspect-ratio:16/9.5;overflow:hidden;background:#0a0a0a}
+.thumb img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .45s var(--ease)}
+.card:hover .thumb img{transform:scale(1.03)}
+.cbody{padding:24px 26px 26px;display:flex;flex-direction:column;gap:16px;flex:1}
+.ctitle{color:var(--ink);font-weight:800;font-size:clamp(18px,1.5vw,22px);line-height:1.2;letter-spacing:-.015em;text-transform:uppercase}
+.cmeta{font:700 12px/1 var(--mono);color:#8D95A6;margin-top:8px;text-transform:uppercase;letter-spacing:.08em}
+.cscope{display:block;margin-top:10px;font-size:13.5px;line-height:1.55;color:var(--dim)}
+.cprice{display:grid;grid-template-columns:1fr auto;align-items:center;gap:8px 14px;margin-top:auto;padding-top:18px;border-top:1px solid var(--line)}
+.cprice .a{font:800 clamp(20px,1.8vw,26px)/1 var(--mono);color:#fff;white-space:nowrap}
+.cprice .pill{font:700 12px/1 var(--mono);color:#fff;background:var(--blue);padding:7px 10px}
+.cprice .c{grid-column:1/3;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;font:400 12.5px/1.2 var(--mono);color:var(--dim)}
+.ccta{font:800 10.5px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--blue-lit)}
+
+/* Tables on dark graphite */
+.stack{border:1px solid var(--line);background:var(--white)}
+.srow{display:grid;grid-template-columns:minmax(0,1fr) 170px 150px 80px;gap:20px;align-items:center;padding:22px 28px;border-top:1px solid var(--line)}
+.srow:first-child{border-top:0}
+.srow.h{padding:14px 28px;background:#0A0C10;font:800 10px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
+.sname{color:var(--ink);font-weight:700;font-size:16px}
+.ssub{color:var(--dim);font-size:13.5px;margin-top:4px}
+.sser{font:400 11px/1.3 var(--mono);color:var(--mute);margin-top:6px}
+.pa{font:700 19px/1 var(--mono);color:var(--blue-lit);text-align:right;white-space:nowrap}
+.pc{font:400 14.5px/1 var(--mono);color:var(--dim);text-align:right;white-space:nowrap}
+.sh{display:block;margin-top:6px;font:400 11px/1 var(--mono);color:var(--mute);text-align:right}
+.save{justify-self:end;font:700 11.5px/1 var(--mono);color:#fff;background:var(--blue);padding:6px 9px}
+.r{text-align:right}
+
+.cat-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px}
+.cgroup{border:1px solid var(--line);background:var(--white);padding:24px 26px 12px}
+.cgroup h3{font:800 13px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--ink);margin-bottom:14px}
+.crow{display:grid;grid-template-columns:minmax(0,1fr) 114px 114px;gap:12px;align-items:baseline;padding:11px 0;border-top:1px solid var(--line);font-size:14px}
+.crow.h{align-items:end;font:700 9.5px/1.3 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute);padding:8px 0}
+.crow .u{display:block;font:400 11px/1.3 var(--mono);color:var(--mute);margin-top:3px}
+.crow .vc{font:400 13px/1 var(--mono);color:var(--dim);text-align:right;white-space:nowrap}
+.crow .va{font:700 13px/1 var(--mono);color:var(--blue-lit);text-align:right;white-space:nowrap}
+
+.notes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);background:var(--white)}
+.note{padding:26px;border-left:1px solid var(--line)}.note:first-child{border-left:0}
+.note b{display:block;color:var(--ink);font:800 12px/1.3 var(--sans);letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.note p{color:var(--dim);font-size:13.5px;line-height:1.58}
+.note .num{color:#fff;font-weight:700}
+
+footer{margin-top:clamp(68px,8vw,108px);border-top:1px solid var(--line);padding:28px var(--pad) calc(28px + env(safe-area-inset-bottom));
+  display:flex;justify-content:space-between;align-items:center;gap:16px;
+  font:700 10.5px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase}
+footer .raw{color:#6E7585}footer .bril{color:#fff;margin-left:5px}footer a{color:var(--blue-lit);margin-left:6px}
+
+/* Dark Modal Sheet */
+.scrim{position:fixed;inset:0;z-index:40;background:rgba(0,0,0,.8);backdrop-filter:blur(6px);opacity:0;pointer-events:none;transition:opacity .25s var(--ease)}
+.sheet{position:fixed;z-index:41;left:50%;top:50%;width:min(1120px,calc(100vw - 32px));max-height:calc(100dvh - 48px);overflow:auto;
+  background:#0C0E13;color:var(--ink);border:1px solid var(--line-2);box-shadow:0 32px 80px rgba(0,0,0,.72);
+  transform:translate(-50%,-48%) scale(.97);opacity:0;pointer-events:none;transition:transform .3s var(--ease),opacity .22s var(--ease)}
+body.open .scrim{opacity:1;pointer-events:auto}
+body.open .sheet{transform:translate(-50%,-50%) scale(1);opacity:1;pointer-events:auto}
+body.open{overflow:hidden}
+.sh-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px 24px;background:#000;color:#fff;border-bottom:1px solid var(--line)}
+.sh-top h3{font:800 16px/1.2 var(--sans);text-transform:uppercase;letter-spacing:.04em}
+.x{width:36px;height:36px;display:grid;place-items:center;border:1px solid var(--line-2);color:#fff;font:400 16px/1 var(--mono)}
+.x:hover{background:var(--blue);border-color:var(--blue)}
+.sh-body{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:30px;padding:24px 24px 30px}
+.view{position:relative;aspect-ratio:16/9;overflow:hidden;background:#000;border:1px solid var(--line);touch-action:pan-y;user-select:none;cursor:ew-resize}
+.view.still{cursor:default}
+.view img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.view .bef{position:absolute;inset:0;clip-path:inset(0 50% 0 0)}
+.view .ln{position:absolute;top:0;bottom:0;left:50%;width:2px;background:#fff}
+.view .kn{position:absolute;top:50%;left:50%;width:38px;height:38px;transform:translate(-50%,-50%);border-radius:50%;background:var(--blue);color:#fff;display:grid;place-items:center;font:700 13px/1 var(--mono)}
+.tag{position:absolute;top:10px;font:700 10px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:5px 8px;background:rgba(0,0,0,.76);color:#fff}
+.tag.l{left:10px}.tag.r{right:10px}
+.facts{margin-top:16px;display:flex;flex-direction:column;gap:12px}
+.facts .m{font:600 11px/1 var(--mono);color:var(--mute);text-transform:uppercase}
+.facts p{color:var(--ink);font-size:14.5px;line-height:1.58}
+.flag{font-size:13px;color:var(--dim);padding:12px 14px;border-left:3px solid var(--blue);background:#13161E}
+.flag b{color:#fff;font-weight:700}
+
+.seg{display:inline-flex;border:1px solid var(--line-2);margin-bottom:18px;background:#111319}
+.seg button{padding:9px 15px;font:700 10.5px/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--dim)}
+.seg button.on{background:var(--blue);color:#fff}
+.kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));margin-bottom:8px;border:1px solid var(--line)}
+.kpi{padding:14px 16px;border-left:1px solid var(--line)}.kpi:first-child{border-left:0}
+.kpi .v{font:700 22px/1 var(--mono);color:#fff}.kpi:first-child .v{color:var(--blue-lit)}
+.kpi small{font-size:.6em;color:var(--dim)}.kpi .k{margin-top:8px;font:700 10px/1.2 var(--sans);letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.ops{margin-top:16px}.op{border-top:1px solid var(--line)}
+.op summary{list-style:none;display:grid;grid-template-columns:minmax(0,1fr) auto 128px;gap:12px;align-items:baseline;padding:10px 0;cursor:pointer;font-size:13.5px}
+.op summary::-webkit-details-marker{display:none}
+.op summary .t{font:400 11.5px/1 var(--mono);color:var(--mute);white-space:nowrap}
+.op summary .p{font:700 13px/1 var(--mono);color:#fff;text-align:right;white-space:nowrap}
+.op p{padding:0 0 12px 0;color:var(--dim);font-size:13px}
+.total{display:grid;grid-template-columns:minmax(0,1fr) auto 128px;gap:12px;align-items:baseline;padding:14px 0 0;border-top:2px solid var(--line-2);font:700 13px/1 var(--mono);color:#fff}
+.total .p{text-align:right;color:var(--blue-lit);font-size:16px;white-space:nowrap}
+.alt{margin-top:14px;font:400 12px/1.5 var(--mono);color:var(--dim)}.alt b{color:var(--blue-lit);font-weight:700}
+
+@media (max-width:980px){
+  .rates-hero-in,.zone.ai .card,.zone.cl .cards,.zone.cl .card:nth-child(3n),.cat-grid,.sh-body{grid-template-columns:1fr}
+  .zone.ai .thumb,.zone.cl .card:nth-child(3n) .thumb{order:0;min-height:0;aspect-ratio:16/9}
+  .zone.ai .cbody,.zone.cl .card:nth-child(3n) .cbody{order:1}
+  .srow{grid-template-columns:minmax(0,1fr) auto;gap:6px 14px}.srow.h{display:none}
+  .srow .pc,.srow .save{grid-column:1/3}.srow .pa{grid-column:2;grid-row:1}.srow .pc{text-align:left}
+  .srow .save{justify-self:start}.srow .pc::before{content:"классический CG ";color:var(--mute)}
+  .notes{grid-template-columns:repeat(2,minmax(0,1fr))}.note:nth-child(3){border-left:0}.note:nth-child(n+3){border-top:1px solid var(--line)}
+}
+@media (max-width:620px){
+  .notes{grid-template-columns:1fr}.note{border-left:0!important;border-top:1px solid var(--line)}.note:first-child{border-top:0}
+  .crow{grid-template-columns:1fr 1fr}.crow.h{display:none}.crow>span:first-child{grid-column:1/3}
+  .crow .vc,.crow .va{text-align:left}
+  .crow .vc::before{content:"Классический CG";display:block;font:600 10px/1.3 var(--sans);color:var(--mute);margin-bottom:4px}
+  .crow .va::before{content:"AI-пайплайн";display:block;font:600 10px/1.3 var(--sans);color:var(--mute);margin-bottom:4px}
+  .sheet{left:0;right:0;top:12px;bottom:0;width:100%;max-height:none;transform:translateY(100%)}
+  body.open .sheet{transform:translateY(0)}
+  footer{flex-direction:column;align-items:flex-start}
+}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="logo" href="../index.html"><i>●</i> AI-VFX <span style="opacity:.82;font-weight:500;margin-left:12px;font-size:11px;letter-spacing:.08em;">← НА ГЛАВНУЮ</span></a>
+  <div class="rate"><span>Ставка </span><b>25 000 ₽</b> / смена</div>
+</header>
+
+<div class="rates-hero">
+  <div class="rates-hero-in">
+    <div>
+      <div class="kicker">AI-VFX.COM · РАСЦЕНКИ</div>
+      <h1><span>Пошотная смета</span>Сколько стоит шот</h1>
+    </div>
+    <p>Примеры из реальных проектов. Нажмите на любой кадр — откроется интерактивная шторка «До / После» и детальная разбивка цены по операциям в сравнении с классическим CG.</p>
+  </div>
+</div>
+<main class="wrap">
+  <section id="shots" class="first">
+    <div id="tiers"></div>
+  </section>
+
+  <section id="ai">
+    <div class="sec-head">
+      <h2>AI-пайплайн: цены за шот</h2>
+      <p>Та же задача в классическом CG — для сравнения.</p>
+    </div>
+    <div class="stack" id="stack"></div>
+  </section>
+
+  <section id="ops">
+    <div class="sec-head">
+      <h2>Отдельные работы</h2>
+      <p>Цена за шот.</p>
+    </div>
+    <div class="cat-grid" id="catalog"></div>
+  </section>
+
+  <section id="extra">
+    <div class="sec-head">
+      <h2>Что считается отдельно</h2>
+    </div>
+    <div class="notes">
+      <div class="note"><b>Серии</b><p>Блок шотов на одном сетапе — скидка до <span class="num">50%</span> на рутине и фонах, до <span class="num">30–35%</span> на гибридных 3D FX.</p></div>
+      <div class="note"><b>Разовые ассеты и R&amp;D</b><p>Персонажи, мастер-сетапы, солверы. Оплачиваются один раз и делятся на все шоты сцены.</p></div>
+      <div class="note"><b>Рендер-ферма</b><p>Машинное время тяжёлых симуляций и рендера — по ТЗ. В 4K время растёт в <span class="num">3–4×</span>.</p></div>
+      <div class="note"><b>AI-вычисления</b><p>До <span class="num">3</span> дублей входят в цену. Дополнительные перегенерации и апскейл 4K (<span class="num">×1,3</span>) — отдельно.</p></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div><span class="raw">КЛАССИЧЕСКИЙ VFX</span><span class="bril">НА СКОРОСТИ ИИ</span><a href="../index.html">/ AI-VFX.COM</a></div>
+  <span>Ставка 25 000 ₽ / смена</span>
+</footer>
+
+<div class="scrim" id="scrim"></div>
+<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="shTitle" tabindex="-1">
+  <div class="sh-top"><h3 id="shTitle"></h3><button class="x" id="shClose" aria-label="Закрыть">✕</button></div>
+  <div class="sh-body">
+    <div>
+      <div class="view" id="view">
+        <img id="iA" alt="">
+        <div class="bef" id="bef"><img id="iB" alt=""></div>
+        <div class="ln" id="ln"></div><div class="kn" id="kn">↔</div>
+        <span class="tag l" id="tagL"></span><span class="tag r" id="tagR"></span>
+      </div>
+      <div class="facts" id="facts"></div>
+    </div>
+    <div>
+      <div class="seg" id="seg"><button data-m="ai" class="on">AI-пайплайн</button><button data-m="classic">Классический CG</button></div>
+      <div class="kpis" id="kpis"></div>
+      
+      <div class="ops" id="opsList"></div>
+      <div class="alt" id="alt"></div>
+    </div>
+  </div>
+</div>
+
+<script src="data.js"></script>
+<script>
+(() => {
+const D = window.RATES, SHIFT = 25000, HOUR = SHIFT / 8;
+const CAT = Object.fromEntries(D.cats.map(c => [c.id, c]));
+const COL = { cyan:'#5DDDF5', amber:'#F5B65D', violet:'#b478dc', red:'#D71921', grey:'#e5e5e5' };
+// цвета этапов — в палитре сайта
+const CATCOL = { prep:'#555', track:'#5DDDF5', roto:'#e8606f', key:'#2BA84A', cleanup:'#F5B65D', fx:'#b478dc', ai_gen:'#9ff0ff', comp:'#e5e5e5', qc:'#333' };
+const TIERS = [
+  { t:0, name:'AI и гибрид', col:'#4B85FF' },
+  { t:1, name:'Простые шоты', col:'#F5F7FA' },
+  { t:2, name:'Сложные шоты', col:'#9AA3B5' },
+  { t:3, name:'CG и большие эффекты', col:'#F5F7FA' },
+];
+const tierCol = t => TIERS[t].col;
+const $ = id => document.getElementById(id);
+const rub = n => Math.round(n).toLocaleString('ru-RU') + ' ₽';
+const pl = (n, a, b, c) => { const x = Math.abs(n) % 100, y = x % 10; return x > 10 && x < 20 ? c : y > 1 && y < 5 ? b : y === 1 ? a : c; };
+const sn = s => { const r = Math.round(s * 100) / 100; return Number.isInteger(r) ? String(r) : (Math.abs(r * 10 - Math.round(r * 10)) < .05 ? r.toFixed(1) : r.toFixed(2)).replace('.', ','); };
+const sw = s => { const r = Math.round(s * 100) / 100; return Number.isInteger(r) ? `${r} ${pl(r, 'смена', 'смены', 'смен')}` : `${sn(r)} смены`; };
+const tm = m => { m = Math.round(m); if (m >= 480) return sw(m / 480); const h = Math.floor(m / 60), mm = m % 60; return h ? (mm ? `${h} ч ${mm} мин` : `${h} ч`) : `${mm} мин`; };
+const stats = (s, mode) => {
+  const mins = s.ops.map(o => mode === 'ai' ? o.ma : o.mc), tot = mins.reduce((a, b) => a + b, 0), cost = tot / 60 * HOUR;
+  return { mins, tot, cost, shifts: tot / 480, perSec: cost / s.dur, perFrame: cost / s.frames };
+};
+const secs = d => (Math.round(d * 10) / 10).toString().replace('.', ',') + ' сек';
+const save = (a, c) => Math.round((1 - a / c) * 100);
+
+/* 01 — AI stack */
+$('stack').innerHTML = `<div class="srow h"><span>Работа</span><span class="r">AI-пайплайн</span><span class="r">Классический CG</span><span class="r">Разница</span></div>` +
+  D.aiStack.map(it => {
+    const f = it.from ? 'от ' : '';
+    return `<div class="srow">
+      <div><div class="sname">${it.name}</div><div class="ssub">${it.sub}</div><div class="sser">Серия: ${it.series.replace(/^серия |^блок /,'')}</div></div>
+      <div class="pa">${f}${rub(it.sa * SHIFT)}<span class="sh">${f}${sw(it.sa)}</span></div>
+      <div class="pc">${f}${rub(it.sc * SHIFT)}<span class="sh">${f}${sw(it.sc)}</span></div>
+      <span class="save">−${save(it.sa, it.sc)}%</span>
+    </div>`;
+  }).join('');
+
+/* 02 — shots */
+const tierHtml = T => {
+  const list = D.shots.map((s, i) => ({ s, i })).filter(x => x.s.tier === T.t);
+  return `<div class="tier" style="--tc:${T.col}">
+    <div class="tier-h"><b>●</b>${T.name}</div>
+    <div class="cards">${list.map(({ s, i }) => {
+      const a = stats(s, 'ai'), c = stats(s, 'classic'), f = s.custom ? 'от ' : '';
+      return `<button class="card" data-i="${i}" style="--tc:${T.col}">
+        <div class="thumb"><img src="${s.after || s.img}" alt="" loading="lazy" decoding="async"></div>
+        <div class="cbody">
+          <div><div class="ctitle">${s.title}</div><div class="cmeta">${secs(s.dur)} · ${sw(a.shifts)}</div><span class="cscope">${s.task_scope}</span></div>
+          <div class="cprice"><span class="a">${f}${rub(a.cost)}</span><b class="pill">−${save(a.cost, c.cost)}%</b><span class="c"><span>классический CG ${f}${rub(c.cost)}</span><span class="ccta">До / После и смета →</span></span></div>
+        </div>
+      </button>`;
+    }).join('')}</div>
+  </div>`;
+};
+$('tiers').innerHTML = `<div class="zone ai">${TIERS.filter(T => T.t === 0).map(tierHtml).join('')}</div>
+  <div class="zone cl">${TIERS.filter(T => T.t > 0).map(tierHtml).join('')}</div>`;
+
+/* 03 — catalog */
+$('catalog').innerHTML = D.catalog.map(g => `<div class="cgroup">
+  <h3>${g.group.replace(/\s*\(.*\)$/, '')}</h3>
+  <div class="crow h"><span>Операция</span><span class="r">Классический<br>CG</span><span class="r">AI</span></div>
+  ${g.items.map(it => {
+    const f = it.from ? 'от ' : '', u = it.unit === 'за шот' ? '' : `<span class="u">${it.unit}</span>`;
+    return `<div class="crow"><span>${it.name}${u}</span><span class="vc">${f}${rub(it.mc / 60 * HOUR)}</span><span class="va">${f}${rub(it.ma / 60 * HOUR)}</span></div>`;
+  }).join('')}
+</div>`).join('');
+
+/* sheet */
+let cur = null, mode = 'ai', lastFocus = null;
+function renderSheet() {
+  const s = D.shots[cur], col = tierCol(s.tier), f = s.custom ? 'от ' : '';
+  const k = s.custom ? '<small>от</small> ' : '';
+  const st = stats(s, mode), other = stats(s, mode === 'ai' ? 'classic' : 'ai');
+  $('sheet').style.setProperty('--tc', col);
+  $('kpis').innerHTML = `
+    <div class="kpi"><div class="v">${k}${rub(st.cost)}</div><div class="k">${sw(st.shifts)}</div></div>
+    <div class="kpi"><div class="v">${k}${rub(st.perSec)}</div><div class="k">за секунду</div></div>`;
+  $('opsList').innerHTML = s.ops.map((o, i) => st.mins[i] > 0 ? `<details class="op">
+      <summary><span class="n">${o.name}</span><span class="t">${tm(st.mins[i])}</span><span class="p">${rub(st.mins[i] / 60 * HOUR)}</span></summary>
+      <p>${o.note}</p></details>` : '').join('') +
+    `<div class="total"><span>Итого</span><span>${f}${sw(st.shifts)}</span><span class="p">${k}${rub(st.cost)}</span></div>`;
+  const pct = mode === 'ai' ? save(st.cost, other.cost) : save(other.cost, st.cost);
+  $('alt').innerHTML = mode === 'ai'
+    ? `<span class="n">Классический CG: ${f}${rub(other.cost)}</span> · <span class="n">${sw(other.shifts)}</span> · <span class="n">AI дешевле на <b>${pct}%</b></span>`
+    : `<span class="n">AI-пайплайн: ${f}${rub(other.cost)}</span> · <span class="n">${sw(other.shifts)}</span> · <span class="n">дешевле на <b>${pct}%</b></span>`;
+  const farm = s.needsFarm || (s.classicNeedsFarm && mode === 'classic');
+  $('facts').innerHTML = `<div class="m">${secs(s.dur)}</div>
+    <p>${s.task_scope}</p>
+    ${s.oneoff ? `<div class="flag" style="--fc:var(--violet)"><b>+ ${rub(s.oneoff.shifts * SHIFT)} разово</b> · ${sw(s.oneoff.shifts)}. ${s.oneoff.desc.split(':')[0]}. Делится на все шоты сцены.</div>` : ''}
+    ${farm ? `<div class="flag" style="--fc:var(--amber)"><b>Рендер-ферма</b> считается отдельно по ТЗ.</div>` : ''}
+    ${s.custom ? `<div class="flag"><b>Цена «от»</b> — точная после ТЗ.</div>` : ''}`;
+}
+function setWipe(p) {
+  p = Math.max(0, Math.min(100, p));
+  $('bef').style.clipPath = `inset(0 ${100 - p}% 0 0)`;
+  $('ln').style.left = $('kn').style.left = p + '%';
+}
+// iOS не держит фон через overflow:hidden — закрепляем body на месте и возвращаем прокрутку при закрытии
+let lockedY = 0;
+function lockScroll() {
+  if (document.body.style.position === 'fixed') return;
+  lockedY = window.scrollY;
+  Object.assign(document.body.style, { position: 'fixed', top: -lockedY + 'px', left: '0', right: '0' });
+}
+function unlockScroll() {
+  if (document.body.style.position !== 'fixed') return;
+  Object.assign(document.body.style, { position: '', top: '', left: '', right: '' });
+  window.scrollTo(0, lockedY);
+}
+function openShot(i, from) {
+  cur = i; mode = 'ai'; lastFocus = from || document.activeElement;
+  const s = D.shots[i], w = !!s.before;
+  $('shTitle').textContent = s.title;
+  $('iA').src = w ? s.after : s.img;
+  if (w) $('iB').src = s.before;
+  $('view').classList.toggle('still', !w);
+  ['bef', 'ln', 'kn', 'tagL'].forEach(id => $(id).style.display = w ? '' : 'none');
+  $('tagL').textContent = w ? s.tagL : '';
+  $('tagR').textContent = w ? s.tagR : (s.still || '');
+  $('tagR').style.display = $('tagR').textContent ? '' : 'none';
+  setWipe(50);
+  $('seg').querySelectorAll('button').forEach(b => b.classList.toggle('on', b.dataset.m === mode));
+  renderSheet();
+  lockScroll();
+  document.body.classList.add('open');
+  $('sheet').scrollTop = 0;
+  $('sheet').focus({ preventScroll: true });
+  history.replaceState(null, '', '#' + s.id);
+}
+function closeShot() {
+  document.body.classList.remove('open');
+  unlockScroll();
+  history.replaceState(null, '', location.pathname);
+  if (lastFocus) lastFocus.focus({ preventScroll: true });
+}
+document.querySelectorAll('.card').forEach(c => c.addEventListener('click', () => openShot(+c.dataset.i, c)));
+$('scrim').onclick = closeShot; $('shClose').onclick = closeShot;
+addEventListener('keydown', e => {
+  if (!document.body.classList.contains('open')) return;
+  if (e.key === 'Escape') closeShot();
+  if ((e.key === 'ArrowLeft' || e.key === 'ArrowRight') && !$('view').classList.contains('still') && document.activeElement !== null) {
+    const cur = parseFloat($('ln').style.left) || 50; setWipe(cur + (e.key === 'ArrowLeft' ? -5 : 5));
+  }
+});
+$('seg').querySelectorAll('button').forEach(b => b.onclick = () => {
+  mode = b.dataset.m; $('seg').querySelectorAll('button').forEach(x => x.classList.toggle('on', x === b)); renderSheet();
+});
+
+// до/после: шторка идёт за пальцем 1:1, с захватом указателя
+const v = $('view');
+v.addEventListener('pointerdown', e => {
+  if (v.classList.contains('still')) return;
+  v.setPointerCapture(e.pointerId); v.classList.add('drag');
+  const r = v.getBoundingClientRect(); setWipe((e.clientX - r.left) / r.width * 100);
+});
+v.addEventListener('pointermove', e => {
+  if (!v.hasPointerCapture(e.pointerId)) return;
+  const r = v.getBoundingClientRect(); setWipe((e.clientX - r.left) / r.width * 100);
+});
+['pointerup', 'pointercancel'].forEach(t => v.addEventListener(t, () => v.classList.remove('drag')));
+
+// телефон: рамка шота проявляется по мере того, как он подходит к центру экрана, и гаснет, когда уходит
+if (matchMedia('(hover: none)').matches) {
+  const cards = [...document.querySelectorAll('.card')];
+  let ticking = false;
+  const fade = () => {
+    ticking = false;
+    const mid = innerHeight / 2;
+    for (const c of cards) {
+      const r = c.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > innerHeight + 200) { c.style.setProperty('--f', 0); continue; }
+      const d = Math.abs((r.top + r.bottom) / 2 - mid) / (r.height * .75);   // 0 — в центре, 1 — ушёл на ~¾ высоты
+      const x = Math.max(0, 1 - d);
+      c.style.setProperty('--f', (x * x * (3 - 2 * x)).toFixed(3));
+    }
+  };
+  addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(fade); } }, { passive: true });
+  addEventListener('resize', fade);
+  fade();
+}
+
+// прямая ссылка на шот: #s22
+const h = location.hash.slice(1), hi = D.shots.findIndex(s => s.id === h);
+if (hi >= 0) openShot(hi);
+})();
+</script>
+</body>
+</html>

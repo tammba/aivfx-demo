@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /rates-k7m2x9/
+
+Sitemap: https://ai-vfx.com/sitemap.xml
