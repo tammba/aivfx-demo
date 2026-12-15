@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Проекты — C · Filmstrip Marquee</title>
+<title>VFX-эффекты — C · Ленты по эффектам</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -93,35 +93,41 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
 .c-title em{font-style:normal;color:var(--ink2)}
 .c-title em i{font-style:normal;color:var(--accent)}
 .c-sub{font-family:var(--f-m);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--mute)}
-.c-tabs{border-bottom:1px solid var(--line)}
+.c-tabs{border-bottom:1px solid var(--line);display:flex;flex-wrap:wrap;gap:0 clamp(12px,1.4vw,20px);align-items:center}
+.c-tabs .wx-tab{padding:9px 0 10px;font-size:10.5px;letter-spacing:.07em;color:#A8AFB9}
+.c-tabs .wx-tab sup{color:#949CA8;font-size:9px;margin-left:4px}
+.c-tabs .wx-tab:hover,.c-tabs .wx-tab[aria-selected=true]{color:#FFFFFF}
+.c-tabs .wx-tab[aria-selected=true] sup{color:var(--accent)}
 .c-hint-top{font-family:var(--f-m);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute);text-align:right}
 .c-stage{position:relative;--rh:clamp(132px,20vh,200px);--gap:8px}
 .c-row{position:relative;height:var(--rh);overflow:hidden;contain:strict;width:100%}
 .c-row+.c-row{margin-top:var(--gap)}
 .c-track{position:absolute;left:0;top:0;height:100%;will-change:transform}
 .c-tile{position:absolute;top:0;height:100%;padding:0;background:var(--bg2);overflow:hidden}
-.c-tile canvas{width:100%;height:100%;filter:brightness(.86) saturate(.95);transition:filter .35s var(--ease),transform .55s var(--ease)}
+.c-tile canvas{width:100%;height:100%;filter:brightness(.88) saturate(.96);transition:filter .35s var(--ease),transform .55s var(--ease)}
 .c-tile:hover canvas,.c-tile:focus-visible canvas{filter:brightness(1.06) saturate(1.06);transform:scale(1.03)}
-.c-tile::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.84) 100%);pointer-events:none;transition:opacity .25s}
-.c-tile .cap{position:absolute;left:10px;right:10px;bottom:8px;z-index:2;display:flex;justify-content:space-between;gap:8px;align-items:baseline;text-align:left;pointer-events:none}
-.c-tile .cap b{font-family:var(--f-d);font-weight:500;font-size:13.5px;letter-spacing:-.01em;color:var(--ink);text-shadow:0 1px 8px rgba(0,0,0,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.c-tile .cap span{font-family:var(--f-m);font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink2);text-shadow:0 1px 8px rgba(0,0,0,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;opacity:0;transition:opacity .25s}
-.c-tile:hover .cap span,.c-tile:focus-visible .cap span{opacity:1}
+.c-tile::after{content:'';position:absolute;inset:0;background:linear-gradient(180deg,transparent 26%,rgba(0,0,0,.52) 64%,rgba(0,0,0,.92) 100%);pointer-events:none;transition:opacity .25s}
+.c-tile .cap{position:absolute;left:10px;right:10px;bottom:9px;z-index:2;display:flex;flex-direction:column;align-items:flex-start;gap:2px;text-align:left;pointer-events:none}
+.c-tile .cap b{font-family:var(--f-d);font-weight:500;font-size:14px;line-height:1.15;letter-spacing:-.01em;color:#FFFFFF;text-shadow:0 1px 10px rgba(0,0,0,.95);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.c-tile .cap span{font-family:var(--f-m);font-size:9.5px;line-height:1.2;letter-spacing:.09em;text-transform:uppercase;color:#B8BFC9;text-shadow:0 1px 8px rgba(0,0,0,.95);max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .c-stage.is-swap .c-rows{opacity:0}
 .c-rows{transition:opacity .3s}
 .c-foot{padding:clamp(14px,2.2vh,24px) var(--pad) 0;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .c-hint{font-family:var(--f-m);font-size:10.5px;letter-spacing:.13em;text-transform:uppercase;color:var(--mute)}
-/* embed mode: fit 3 filmstrip rows + header + footer inside 620-660px */
+/* embed mode: fit 3 filmstrip rows + header + footer inside 100vh without vertical scroll */
 @media (min-width:901px){
- html.is-embed .c{height:100vh;padding:14px var(--pad) 14px;display:flex;flex-direction:column;justify-content:space-between}
- html.is-embed .c-head{padding:0;gap:8px;margin-bottom:10px;flex:none}
+ html.is-embed .c{height:100vh;padding:12px var(--pad) 12px;display:flex;flex-direction:column;justify-content:space-between}
+ html.is-embed .c-head{padding:0;gap:6px;margin-bottom:8px;flex:none}
  html.is-embed .wx-eyebrow{display:none}
  html.is-embed .c-title{font-size:clamp(22px,2.1vw,30px)}
- html.is-embed .c-stage{flex:1 1 auto;min-height:0;margin:0 calc(var(--pad) * -1);--gap:6px;--rh:calc((100vh - 188px) / 3)}
- html.is-embed .c-foot{padding:12px 0 0;flex:none}
+ html.is-embed .c-tabs .wx-tab{padding:7px 0 8px;font-size:10px}
+ html.is-embed .c-stage{flex:1 1 auto;min-height:0;margin:0 calc(var(--pad) * -1);--gap:6px}
+ html.is-embed .c-rows{height:100%;display:flex;flex-direction:column;gap:var(--gap)}
+ html.is-embed .c-row{flex:1 1 0;height:auto;min-height:0;margin-top:0}
+ html.is-embed .c-foot{padding:10px 0 0;flex:none}
 }
 @media (max-width:900px){.c-hint-top{display:none}}
-@media (max-width:640px){.c-stage{--rh:clamp(112px,18vh,154px);--gap:6px}.c-tile .cap span,.c-hint{display:none}.c-tile .cap b{font-size:12px}}
+@media (max-width:640px){.c-tabs{flex-wrap:nowrap;overflow-x:auto}.c-stage{--rh:clamp(112px,18vh,154px);--gap:6px}.c-hint{display:none}.c-tile .cap b{font-size:12.5px}.c-tile .cap span{font-size:8.5px}}
 </style>
 </head>
 <body>
@@ -129,18 +135,18 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
   <header class="c-head">
     <div class="c-bar">
       <div class="c-meta">
-        <p class="wx-eyebrow">Проекты и разборы шотов</p>
-        <h2 class="c-title" id="c-h"><span id="c-l1">67 шотов</span><span class="sep">·</span><em id="c-l2"><i>12</i> проектов</em><span class="c-sub" id="c-l3">кино и сериалы</span></h2>
+        <p class="wx-eyebrow">Шоты по видам эффектов</p>
+        <h2 class="c-title" id="c-h"><span id="c-l1">67 шотов</span><span class="sep">·</span><em id="c-l2"><i>12</i> видов VFX</em></h2>
       </div>
       <p class="c-hint-top">Наведите — пауза · клик — на весь экран</p>
     </div>
-    <nav class="wx-tabs c-tabs" id="c-tabs" role="tablist" aria-label="Фильтр по типу работ"></nav>
+    <nav class="wx-tabs c-tabs" id="c-tabs" role="tablist" aria-label="Фильтр по видам VFX-эффектов"></nav>
   </header>
   <div class="c-stage" id="c-stage">
     <div class="c-rows" id="c-rows"></div>
   </div>
   <footer class="c-foot">
-    <p class="c-hint">Фильтр перестраивает все три ленты в реальном времени</p>
+    <p class="c-hint">Фильтр по 12 видам эффектов перестраивает все три ленты</p>
     <button class="wx-btn" id="c-reel" type="button">Смотреть все 67 шотов <span class="arr">→</span></button>
   </footer>
 </section>
@@ -151,8 +157,8 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
 var DEFAULT_MEDIA='../media/works/v1/';
 var DEFAULT_JSON='../v1/visuals/works.json';
 var DEFAULT_REEL='../v1/visuals/works.html?v=14#m=../../media/works/v1/&q=sd';
-var TAG_RU={creature:'Существа',anim:'Анимация',crowd:'Массовка',groom:'Грум',pyro:'Пиротехника',destr:'Разрушения',water:'Вода',magic:'Магия',particles:'Частицы',hard:'Техника',env:'Окружение',fullcg:'Full CG'};
-var MAIN_TAGS=['pyro','creature','fullcg','env','anim'];
+var TAG_RU={creature:'Существа',anim:'Анимация',crowd:'Массовка',groom:'Шерсть и волосы',pyro:'Пиротехника',destr:'Разрушения',water:'Вода и шторм',magic:'Магия FX',particles:'Частицы',hard:'Техника и CG',env:'Окружение',fullcg:'Full CG'};
+var MAIN_TAGS=['pyro','hard','creature','env','fullcg','destr'];
 var FPS=12,FR=32;
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -230,8 +236,12 @@ function load(){
     films.forEach(function(f){f.tags=Object.keys(f.tc).sort(function(a,b){return f.tc[b]-f.tc[a]})});
     films.sort(function(a,b){return b.shots.length-a.shots.length||a.order-b.order});
     var shots=[];films.forEach(function(f,fi){f.i=fi;f.shots.forEach(function(s,si){s.f=f;s.si=si;s.gi=shots.length;shots.push(s)})});
-    var tags=d.tags.map(function(t){var k=t[0];return{k:k,ru:TAG_RU[k]||t[1],n:d.shots.filter(function(s){return s.tags.indexOf(k)>=0}).length}}).sort(function(a,b){return b.n-a.n});
-    return{films:films,shots:shots,tags:tags}});
+    var tags=d.tags.map(function(t){var k=t[0],en=t[1];var list=shots.filter(function(s){return s.tags.indexOf(k)>=0});return{k:k,ru:TAG_RU[k]||en,en:en,n:list.length,shots:list}}).sort(function(a,b){return b.n-a.n});
+    var effects=tags.map(function(t,idx){
+      var fset=[];t.shots.forEach(function(s){if(fset.indexOf(s.f.name)<0)fset.push(s.f.name)});
+      return{i:idx,k:t.k,name:t.ru,en:t.en,shots:t.shots,n:t.n,films:fset,filmsStr:fset.slice(0,3).join(' · ')};
+    });
+    return{films:films,shots:shots,tags:tags,effects:effects}});
   return dataP}
 
 /* ---------- Player: plays a list of shots on one canvas with crossfade ---------- */
@@ -294,7 +304,7 @@ function lightbox(){
   var film=q('.wx-lb-film'),tg=q('.wx-lb-tags'),cnt=q('.wx-lb-count'),ths=q('.wx-lb-thumbs'),frame=q('.wx-lb-frame'),reelBtn=q('.wx-lb-reel');
   var thumbsEls=[],openedReelOnly=false,lastFocus=null;
   var pl=new Player(q('canvas'),{mode:'contain',zoom:0,xfade:420,cap:1920,
-    onShot:function(i,s){film.textContent=s.f.name;tg.textContent=tagsRu(s.tags);cnt.innerHTML='<b>'+pad(i+1)+'</b> / '+pad(pl.list.length);
+    onShot:function(i,s){film.textContent=tagsRu(s.tags,3);tg.textContent=s.f.name;cnt.innerHTML='<b>'+pad(i+1)+'</b> / '+pad(pl.list.length);
       thumbsEls.forEach(function(t,j){t.classList.toggle('is-on',j===i);t.classList.toggle('is-done',j<i)});
       var a=thumbsEls[i];if(a){var L=a.offsetLeft-ths.clientWidth/2+a.offsetWidth/2;ths.scrollTo({left:L,behavior:reduced?'auto':'smooth'})}},
     onProgress:function(p){var a=thumbsEls[pl.i];if(a)a.style.setProperty('--p',p.toFixed(3))},
@@ -328,20 +338,24 @@ window.WX={load:load,sheet:sheet,ready:ready,draw:draw,track:track,loop:loop,see
 (function(){
 var $=function(id){return document.getElementById(id)};
 WX.load().then(function(D){
-  var rowsEl=$('c-rows'),stage=$('c-stage'),rows=[],list=D.shots,cur='all',vis=false,vw=0;
+  var rowsEl=$('c-rows'),stage=$('c-stage'),tabsEl=$('c-tabs'),rows=[],list=D.shots,cur='all',vis=false,vw=0;
   var SPEEDS=[-30,24,-38];
   $('c-reel').innerHTML='Смотреть все '+D.shots.length+' шотов <span class="arr">→</span>';
-  /* 6 main filter tabs */
-  var tabs=WX.mainTags(D);
+  /* All 12 VFX effect tabs + All 67 */
+  var tabs=[{k:'all',name:'Все',n:D.shots.length}].concat(D.effects);
   tabs.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='wx-tab';b.setAttribute('role','tab');b.setAttribute('aria-selected',t.k==='all'?'true':'false');
-    b.innerHTML=t.ru+'<sup>'+t.n+'</sup>';b.onclick=function(){if(cur===t.k)return;cur=t.k;$('c-tabs').querySelectorAll('.wx-tab').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});swap()};$('c-tabs').appendChild(b)});
+    b.innerHTML=t.name+'<sup>'+t.n+'</sup>';b.onclick=function(){if(cur===t.k)return;cur=t.k;tabsEl.querySelectorAll('.wx-tab').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});swap()};tabsEl.appendChild(b)});
+  tabsEl.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&tabsEl.scrollWidth>tabsEl.clientWidth){e.preventDefault();tabsEl.scrollLeft+=e.deltaY}},{passive:false});
   for(var r=0;r<3;r++){var row=document.createElement('div');row.className='c-row';var tr=document.createElement('div');tr.className='c-track';row.appendChild(tr);rowsEl.appendChild(row);
     (function(R){row.addEventListener('pointerenter',function(e){if(e.pointerType==='mouse')R.target=0});row.addEventListener('pointerleave',function(){R.target=1})})(rows[r]={el:row,tr:tr,pos:0,f:1,target:1,tiles:[],U:1,dir:SPEEDS[r]})}
   function words(){
-    var films={};list.forEach(function(s){films[s.film]=1});var nf=Object.keys(films).length,t=D.tags.find(function(x){return x.k===cur});
+    var ef=D.effects.find(function(x){return x.k===cur});
     $('c-l1').textContent=WX.shotsWord(list.length);
-    $('c-l2').innerHTML='<i>'+nf+'</i>&nbsp;'+WX.plural(nf,'проект','проекта','проектов');
-    $('c-l3').textContent=t?t.ru:'кино и сериалы'}
+    if(ef)$('c-l2').innerHTML='<i>'+ef.name+'</i>';
+    else $('c-l2').innerHTML='<i>'+D.effects.length+'</i>&nbsp;'+WX.plural(D.effects.length,'вид','вида','видов')+'&nbsp;VFX'}
+  function shotEffect(s){
+    var k=cur!=='all'?cur:s.tags[0];
+    return WX.TAG_RU[k]||WX.tagsRu(s.tags,1)}
   function interleave(shots){
     var byFilm=[],map=new Map();
     shots.forEach(function(s){var a=map.get(s.film);if(!a){a=[];map.set(s.film,a);byFilm.push(a)}a.push(s)});
@@ -359,9 +373,9 @@ WX.load().then(function(D){
       while(j<base.length||w<vw+420){var s=base[j%base.length];seq.push(s);w+=Math.round(H*s.ar)+gap;j++}
       R.U=w;R.tr.innerHTML='';R.tiles=[];
       for(var copy=0;copy<2;copy++){var x=copy*w;seq.forEach(function(s){
-        var tw=Math.round(H*s.ar),b=document.createElement('button');b.type='button';b.className='c-tile';b.style.left=x+'px';b.style.width=tw+'px';
-        if(copy)b.tabIndex=-1;b.setAttribute('aria-label',s.film+' — '+WX.tagsRu(s.tags)+'. Открыть');
-        b.innerHTML='<canvas></canvas><span class="cap"><b>'+s.film+'</b><span>'+WX.tagsRu(s.tags,2)+'</span></span>';
+        var tw=Math.round(H*s.ar),b=document.createElement('button'),efName=shotEffect(s);b.type='button';b.className='c-tile';b.style.left=x+'px';b.style.width=tw+'px';
+        if(copy)b.tabIndex=-1;b.setAttribute('aria-label',efName+' — '+s.film+'. Открыть');
+        b.innerHTML='<canvas></canvas><span class="cap"><b>'+efName+'</b><span>'+s.film+'</span></span>';
         var c=b.querySelector('canvas');WX.track(c,720);
         var T={b:b,c:c,ctx:c.getContext('2d'),s:s,x:x,w:tw,key:'',ph:Math.floor(Math.random()*32),on:false};c._onresize=function(){T.key=''};
         b.onclick=function(){WX.lightbox().open(list,list.indexOf(s))};

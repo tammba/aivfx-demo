@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Проекты — A · Cinema Index</title>
+<title>VFX-эффекты — A · Индекс эффектов</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -97,10 +97,10 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
 .a-item{position:relative;width:100%;min-height:36px;display:grid;grid-template-columns:28px minmax(0,1fr) auto 28px;align-items:center;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);text-align:left;color:#B4BAC6;transition:color .25s var(--ease)}
 .a-item::after{content:'';position:absolute;left:0;bottom:-1px;height:2px;width:calc(var(--p,0) * 100%);background:var(--accent);opacity:0;transition:opacity .25s}
 .a-item.is-on::after{opacity:1}
-.a-num{font-family:var(--f-m);font-size:11px;letter-spacing:.06em;color:#868D9B;transition:color .25s}
+.a-num{font-family:var(--f-m);font-size:11px;letter-spacing:.06em;color:#8E95A4;transition:color .25s}
 .a-name{min-width:0;font-family:var(--f-d);font-weight:500;font-size:clamp(17px,1.55vw,23px);letter-spacing:-.025em;line-height:1.1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:#B4BAC6;transition:padding-left .3s var(--ease),color .25s}
-.a-tg{font-family:var(--f-m);font-size:10px;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;color:#868D9B;text-align:right;transition:color .25s}
-.a-cnt{font-family:var(--f-m);font-size:11.5px;text-align:right;color:#868D9B;transition:color .25s}
+.a-tg{font-family:var(--f-m);font-size:10px;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;color:#8E95A4;text-align:right;transition:color .25s}
+.a-cnt{font-family:var(--f-m);font-size:11.5px;text-align:right;color:#8E95A4;transition:color .25s}
 .a-item:hover .a-name,.a-item:focus-visible .a-name{color:var(--ink)}
 .a-item:hover .a-tg,.a-item:hover .a-cnt,.a-item:focus-visible .a-tg,.a-item:focus-visible .a-cnt{color:var(--mute)}
 .a-item.is-on .a-name{color:var(--ink);padding-left:6px}
@@ -109,10 +109,10 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
 .a-right{position:sticky;top:clamp(16px,3vh,28px);display:flex;flex-direction:column;min-width:0}
 .a-stage{position:relative;aspect-ratio:2.39/1;width:100%;background:var(--bg2);overflow:hidden;cursor:pointer;outline:1px solid var(--line);outline-offset:-1px}
 .a-stage canvas{position:absolute;inset:0;width:100%;height:100%}
-.a-stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 120% at 50% 50%,transparent 60%,rgba(0,0,0,.42) 100%)}
+.a-stage::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 120% at 50% 50%,transparent 60%,rgba(0,0,0,.42) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
 .a-open{position:absolute;right:14px;bottom:12px;z-index:2;font-family:var(--f-m);font-size:10px;letter-spacing:.16em;text-transform:uppercase;padding:8px 12px;background:rgba(8,9,12,.78);border:1px solid var(--line2);color:var(--ink);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s var(--ease)}
 .a-stage:hover .a-open,.a-stage:focus-visible .a-open{opacity:1;transform:none}
-.a-segs{display:flex;gap:4px;margin-top:10px}
+.a-segs{display:flex;gap:3px;margin-top:10px}
 .a-seg{flex:1;height:2px;background:var(--line);position:relative;overflow:hidden;cursor:pointer}
 .a-seg::before{content:'';position:absolute;left:0;right:0;top:-8px;bottom:-8px}
 .a-seg i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0)}
@@ -120,7 +120,7 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
 .a-bar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:14px}
 .a-now{min-width:0}
 .a-now-film{font-family:var(--f-d);font-size:clamp(20px,1.8vw,28px);font-weight:500;letter-spacing:-.025em;line-height:1.1;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.a-now-tags{margin-top:5px;font-family:var(--f-m);font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.a-now-tags{margin-top:5px;font-family:var(--f-m);font-size:11px;letter-spacing:.06em;color:var(--mute);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .a-nav{display:flex;align-items:center;gap:6px;flex:none}
 .a-nav button{width:42px;height:42px;border:1px solid var(--line2);background:var(--bg2);color:var(--ink);display:grid;place-items:center;font-size:15px;transition:border-color .2s,background .2s}
 .a-nav button:hover{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,var(--bg2))}
@@ -131,7 +131,7 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
 .a-mreel{display:none;margin-top:20px}
 /* embed mode: cleanly fit 620-660px without vertical scroll */
 @media (min-width:901px){
- html.is-embed .a{height:100vh;padding:16px var(--pad) 18px;display:flex;flex-direction:column}
+ html.is-embed .a{height:100vh;overflow:hidden;padding:16px var(--pad) 18px;display:flex;flex-direction:column}
  html.is-embed .a-head{padding-bottom:12px;align-items:center;flex:none}
  html.is-embed .wx-eyebrow{display:none}
  html.is-embed .a-title{font-size:clamp(24px,2.2vw,32px);margin-top:0}
@@ -176,25 +176,25 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
 <section class="a" aria-labelledby="a-h">
   <header class="a-head">
     <div>
-      <p class="wx-eyebrow">Проекты и разборы шотов</p>
-      <h2 id="a-h" class="a-title">Индекс <span>проектов</span></h2>
+      <p class="wx-eyebrow">Шоты по видам эффектов</p>
+      <h2 id="a-h" class="a-title">Виды <span>эффектов</span></h2>
     </div>
     <dl class="a-stats">
-      <div><dt>Проекты</dt><dd id="a-nf">12</dd></div>
+      <div><dt>Эффекты</dt><dd id="a-ne">12</dd></div>
       <div><dt>Шоты</dt><dd id="a-ns">67</dd></div>
       <div><dt>Формат</dt><dd>кино · сериалы</dd></div>
     </dl>
   </header>
   <div class="a-grid">
-    <ol class="a-list" id="a-list" aria-label="Проекты"></ol>
+    <ol class="a-list" id="a-list" aria-label="Виды VFX-эффектов"></ol>
     <div class="a-right">
-      <div class="a-stage" id="a-stage" tabindex="0" role="button" aria-label="Открыть шоты проекта">
+      <div class="a-stage" id="a-stage" tabindex="0" role="button" aria-label="Открыть шоты эффекта">
         <canvas id="a-cv"></canvas>
-        <span class="a-open">Открыть проект ↗</span>
+        <span class="a-open">Открыть шоты ↗</span>
       </div>
       <div class="a-segs" id="a-segs"></div>
       <div class="a-bar">
-        <div class="a-now"><p class="a-now-film" id="a-film">&nbsp;</p><p class="a-now-tags" id="a-tags">&nbsp;</p></div>
+        <div class="a-now"><p class="a-now-film" id="a-ef">&nbsp;</p><p class="a-now-tags" id="a-tags">&nbsp;</p></div>
         <div class="a-nav">
           <button id="a-prev" type="button" aria-label="Предыдущий шот">←</button>
           <span class="a-count" id="a-count" aria-live="polite"><b>01</b> / 01</span>
@@ -203,7 +203,7 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
       </div>
       <div class="a-foot">
         <button class="wx-btn" id="a-reel" type="button">Смотреть все 67 шотов <span class="arr">→</span></button>
-        <span class="a-hint">Наведите на проект — превью сразу</span>
+        <span class="a-hint">Наведите на эффект — шоты сразу</span>
       </div>
     </div>
   </div>
@@ -216,8 +216,8 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
 var DEFAULT_MEDIA='../media/works/v1/';
 var DEFAULT_JSON='../v1/visuals/works.json';
 var DEFAULT_REEL='../v1/visuals/works.html?v=14#m=../../media/works/v1/&q=sd';
-var TAG_RU={creature:'Существа',anim:'Анимация',crowd:'Массовка',groom:'Грум',pyro:'Пиротехника',destr:'Разрушения',water:'Вода',magic:'Магия',particles:'Частицы',hard:'Техника',env:'Окружение',fullcg:'Full CG'};
-var MAIN_TAGS=['pyro','creature','fullcg','env','anim'];
+var TAG_RU={creature:'Существа',anim:'Анимация',crowd:'Массовка',groom:'Шерсть и волосы',pyro:'Пиротехника',destr:'Разрушения',water:'Вода и шторм',magic:'Магия FX',particles:'Частицы',hard:'Техника и CG',env:'Окружение',fullcg:'Full CG'};
+var MAIN_TAGS=['pyro','hard','creature','env','fullcg','destr'];
 var FPS=12,FR=32;
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -295,8 +295,12 @@ function load(){
     films.forEach(function(f){f.tags=Object.keys(f.tc).sort(function(a,b){return f.tc[b]-f.tc[a]})});
     films.sort(function(a,b){return b.shots.length-a.shots.length||a.order-b.order});
     var shots=[];films.forEach(function(f,fi){f.i=fi;f.shots.forEach(function(s,si){s.f=f;s.si=si;s.gi=shots.length;shots.push(s)})});
-    var tags=d.tags.map(function(t){var k=t[0];return{k:k,ru:TAG_RU[k]||t[1],n:d.shots.filter(function(s){return s.tags.indexOf(k)>=0}).length}}).sort(function(a,b){return b.n-a.n});
-    return{films:films,shots:shots,tags:tags}});
+    var tags=d.tags.map(function(t){var k=t[0],en=t[1];var list=shots.filter(function(s){return s.tags.indexOf(k)>=0});return{k:k,ru:TAG_RU[k]||en,en:en,n:list.length,shots:list}}).sort(function(a,b){return b.n-a.n});
+    var effects=tags.map(function(t,idx){
+      var fset=[];t.shots.forEach(function(s){if(fset.indexOf(s.f.name)<0)fset.push(s.f.name)});
+      return{i:idx,k:t.k,name:t.ru,en:t.en,shots:t.shots,n:t.n,films:fset,filmsStr:fset.slice(0,3).join(' · ')};
+    });
+    return{films:films,shots:shots,tags:tags,effects:effects}});
   return dataP}
 
 /* ---------- Player: plays a list of shots on one canvas with crossfade ---------- */
@@ -359,7 +363,7 @@ function lightbox(){
   var film=q('.wx-lb-film'),tg=q('.wx-lb-tags'),cnt=q('.wx-lb-count'),ths=q('.wx-lb-thumbs'),frame=q('.wx-lb-frame'),reelBtn=q('.wx-lb-reel');
   var thumbsEls=[],openedReelOnly=false,lastFocus=null;
   var pl=new Player(q('canvas'),{mode:'contain',zoom:0,xfade:420,cap:1920,
-    onShot:function(i,s){film.textContent=s.f.name;tg.textContent=tagsRu(s.tags);cnt.innerHTML='<b>'+pad(i+1)+'</b> / '+pad(pl.list.length);
+    onShot:function(i,s){film.textContent=tagsRu(s.tags,3);tg.textContent=s.f.name;cnt.innerHTML='<b>'+pad(i+1)+'</b> / '+pad(pl.list.length);
       thumbsEls.forEach(function(t,j){t.classList.toggle('is-on',j===i);t.classList.toggle('is-done',j<i)});
       var a=thumbsEls[i];if(a){var L=a.offsetLeft-ths.clientWidth/2+a.offsetWidth/2;ths.scrollTo({left:L,behavior:reduced?'auto':'smooth'})}},
     onProgress:function(p){var a=thumbsEls[pl.i];if(a)a.style.setProperty('--p',p.toFixed(3))},
@@ -393,13 +397,13 @@ window.WX={load:load,sheet:sheet,ready:ready,draw:draw,track:track,loop:loop,see
 (function(){
 var $=function(id){return document.getElementById(id)};
 WX.load().then(function(D){
-  var films=D.films,fi=-1,rows=[],segs=[],lastI=0,touched=0,hoverT=0;
-  $('a-nf').textContent=films.length;$('a-ns').textContent=D.shots.length;
+  var effects=D.effects,ei=-1,rows=[],segs=[],lastI=0,touched=0,hoverT=0;
+  $('a-ne').textContent=effects.length;$('a-ns').textContent=D.shots.length;
   $('a-reel').innerHTML=$('a-reel2').innerHTML='Смотреть все '+D.shots.length+' шотов <span class="arr">→</span>';
-  films.forEach(function(f,i){
+  effects.forEach(function(ef,i){
     var li=document.createElement('li'),b=document.createElement('button');
-    b.type='button';b.className='a-item';b.setAttribute('aria-label',f.name+', '+WX.shotsWord(f.shots.length));
-    b.innerHTML='<span class="a-num">'+WX.pad(i+1)+'</span><span class="a-name">'+f.name+'</span><span class="a-tg">'+WX.tagsRu(f.tags,2)+'</span><span class="a-cnt">'+WX.pad(f.shots.length)+'</span>';
+    b.type='button';b.className='a-item';b.setAttribute('aria-label',ef.name+' ('+ef.en+'), '+WX.shotsWord(ef.n));
+    b.innerHTML='<span class="a-num">'+WX.pad(i+1)+'</span><span class="a-name">'+ef.name+'</span><span class="a-tg">'+ef.en+'</span><span class="a-cnt">'+WX.pad(ef.n)+'</span>';
     b.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse')return;clearTimeout(hoverT);hoverT=setTimeout(function(){touched=performance.now();select(i)},60)});
     b.addEventListener('pointerleave',function(){clearTimeout(hoverT)});
     b.addEventListener('click',function(){touched=performance.now();select(i)});
@@ -407,29 +411,32 @@ WX.load().then(function(D){
     li.appendChild(b);$('a-list').appendChild(li);rows.push(b)});
   var pl=new WX.Player($('a-cv'),{cap:1600,loops:2,xfade:560,zoom:.045,
     onShot:function(i,s){
-      var L=pl.list.length,wrapped=(i===0&&lastI===L-1&&L>1);lastI=i;
+      var ef=effects[ei],L=pl.list.length,wrapped=(i===0&&lastI===L-1&&L>1);lastI=i;
       $('a-count').innerHTML='<b>'+WX.pad(i+1)+'</b> / '+WX.pad(L);
-      $('a-tags').textContent=WX.tagsRu(s.tags);
+      var extra=s.tags.filter(function(t){return t!==ef.k});
+      var meta=[s.f.name];
+      if(extra.length)meta.push(WX.tagsRu(extra,3));
+      $('a-tags').textContent=meta.join(' · ');
       segs.forEach(function(g,j){g.classList.toggle('is-done',j<i);g.firstChild.style.transform='scaleX('+(j<i?1:0)+')'});
-      if(wrapped&&performance.now()-touched>15000)setTimeout(function(){select((fi+1)%films.length,false,true)},0)},
+      if(wrapped&&performance.now()-touched>15000)setTimeout(function(){select((ei+1)%effects.length,false,true)},0)},
     onProgress:function(p){var g=segs[pl.i];if(g)g.firstChild.style.transform='scaleX('+p.toFixed(4)+')';
-      var r=rows[fi];if(r)r.style.setProperty('--p',((pl.i+p)/pl.list.length).toFixed(4))}});
+      var r=rows[ei];if(r)r.style.setProperty('--p',((pl.i+p)/pl.list.length).toFixed(4))}});
   function select(i,instant,auto){
-    if(i===fi)return;fi=i;var f=films[i];
+    if(i===ei)return;ei=i;var ef=effects[i];
     rows.forEach(function(r,j){r.classList.toggle('is-on',j===i);if(j!==i)r.style.setProperty('--p',0)});
-    $('a-film').textContent=f.name;
+    $('a-ef').textContent=ef.name;
     var box=$('a-segs');box.innerHTML='';segs=[];
-    f.shots.forEach(function(s,j){var g=document.createElement('span');g.className='a-seg';g.title='Шот '+(j+1);g.appendChild(document.createElement('i'));g.onclick=function(){touched=performance.now();pl.go(j)};box.appendChild(g);segs.push(g)});
-    lastI=0;pl.set(f.shots,0,instant)}
+    ef.shots.forEach(function(s,j){var g=document.createElement('span');g.className='a-seg';g.title=s.f.name+' · шот '+(j+1);g.appendChild(document.createElement('i'));g.onclick=function(){touched=performance.now();pl.go(j)};box.appendChild(g);segs.push(g)});
+    lastI=0;pl.set(ef.shots,0,instant)}
   select(0,true);
   $('a-prev').onclick=function(){touched=performance.now();pl.prevShot()};
   $('a-next').onclick=function(){touched=performance.now();pl.next()};
-  var openLB=function(){WX.lightbox().open(films[fi].shots,pl.i)};
+  var openLB=function(){WX.lightbox().open(effects[ei].shots,pl.i)};
   $('a-stage').onclick=openLB;
   $('a-stage').onkeydown=function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openLB()}};
   $('a-reel').onclick=$('a-reel2').onclick=function(){WX.lightbox().reel()};
   $('a-list').addEventListener('keydown',function(e){
-    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();var n=(fi+(e.key==='ArrowDown'?1:-1)+films.length)%films.length;rows[n].focus()}});
+    if(e.key==='ArrowDown'||e.key==='ArrowUp'){e.preventDefault();var n=(ei+(e.key==='ArrowDown'?1:-1)+effects.length)%effects.length;rows[n].focus()}});
 });
 })();
 </script>

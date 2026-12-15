@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
-<title>Проекты — D · Full-bleed Theater</title>
+<title>VFX-эффекты — D · Кинотеатр эффектов</title>
 <link rel="icon" href="data:,">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -100,8 +100,9 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
 .d-title{min-width:0}
 .d-k{font-family:var(--f-m);font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink2);margin-bottom:10px;text-shadow:0 1px 10px rgba(0,0,0,.85)}
 .d-k b{color:var(--accent);font-weight:400}
-.d-film{font-family:var(--f-d);font-weight:500;font-size:clamp(36px,5.6vw,96px);letter-spacing:-.045em;line-height:.9;color:var(--ink);text-shadow:0 4px 36px rgba(0,0,0,.65)}
-.d-tags{margin-top:12px;font-family:var(--f-m);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink2);text-shadow:0 1px 10px rgba(0,0,0,.85)}
+.d-film{font-family:var(--f-d);font-weight:500;font-size:clamp(28px,4.2vw,68px);letter-spacing:-.035em;line-height:.98;color:var(--ink);text-shadow:0 4px 36px rgba(0,0,0,.7)}
+.d-tags{margin-top:12px;font-family:var(--f-m);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#C8CFD9;text-shadow:0 1px 10px rgba(0,0,0,.9)}
+.d-tags b{color:#FFFFFF;font-weight:400}
 .d-swap{animation:dIn .65s var(--ease) both}
 @keyframes dIn{from{opacity:0;transform:translateY(12px)}}
 .d-ctrl{display:flex;flex-direction:column;align-items:flex-end;gap:12px;flex:none}
@@ -113,8 +114,12 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
 .d-btns button:hover{border-color:var(--accent);background:rgba(8,9,12,.9)}
 .d-prog{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.16);z-index:3}
 .d-prog i{position:absolute;inset:0;background:var(--accent);transform-origin:left;transform:scaleX(0)}
-.d-under{display:flex;justify-content:space-between;align-items:center;gap:24px;padding:0 var(--pad);border-bottom:1px solid var(--line);background:var(--bg2)}
-.d-under .wx-tabs{min-width:0}
+.d-under{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:0 var(--pad);border-bottom:1px solid var(--line);background:var(--bg2)}
+.d-under .wx-tabs{min-width:0;flex:1 1 auto;gap:clamp(12px,1.4vw,20px)}
+.d-under .wx-tab{padding:10px 0 11px;font-size:10.5px;letter-spacing:.08em;color:#A8AFB9}
+.d-under .wx-tab sup{color:#949CA8;font-size:9px;margin-left:4px}
+.d-under .wx-tab:hover,.d-under .wx-tab[aria-selected=true]{color:#FFFFFF}
+.d-under .wx-tab[aria-selected=true] sup{color:var(--accent)}
 .d-reel{flex:none;font-family:var(--f-m);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink);padding:11px 0;transition:color .2s}
 .d-reel span{color:var(--accent)}
 .d-reel:hover{color:var(--accent)}
@@ -123,8 +128,7 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
 .d-under .d-reel{display:none}
 .d-tl{position:relative;display:flex;gap:6px;height:62px;padding-top:8px;margin:14px var(--pad) 0;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
 .d-tl::-webkit-scrollbar{display:none}
-.d-sl{position:relative;flex:0 0 92px;height:100%;padding:0;opacity:.72;border:1px solid var(--line);background:var(--bg2);transition:flex-basis .35s var(--ease),opacity .25s,border-color .25s}
-.d-sl.fs{margin-left:10px}
+.d-sl{position:relative;flex:0 0 92px;height:100%;padding:0;opacity:.68;border:1px solid var(--line);background:var(--bg2);transition:flex-basis .35s var(--ease),opacity .25s,border-color .25s}
 .d-sl canvas{width:100%;height:100%}
 .d-sl:hover{opacity:.95;border-color:var(--line2)}
 .d-sl.is-on{opacity:1;flex:0 0 124px;border-color:var(--accent)}
@@ -139,12 +143,13 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
  html.is-embed .d-th{flex:1 1 auto;min-height:0;height:auto}
  html.is-embed .d-top{top:14px}
  html.is-embed .d-hud{bottom:18px}
- html.is-embed .d-film{font-size:clamp(30px,4.4vw,64px)}
+ html.is-embed .d-film{font-size:clamp(24px,3.2vw,48px);line-height:1}
  html.is-embed .d-k{margin-bottom:7px;font-size:10.5px}
  html.is-embed .d-tags{margin-top:8px;font-size:10.5px}
  html.is-embed .d-btns button{width:40px;height:40px}
  html.is-embed .d-count{font-size:clamp(22px,2.2vw,32px)}
  html.is-embed .d-under{flex:none}
+ html.is-embed .d-under .wx-tab{padding:9px 0 10px;font-size:10px}
  html.is-embed .d-tl{flex:none;height:56px;margin:10px var(--pad) 12px}
  html.is-embed .d-sl{flex:0 0 90px}
  html.is-embed .d-sl.is-on{flex:0 0 120px}
@@ -154,7 +159,7 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
  .d-th{height:auto;aspect-ratio:16/10;min-height:0}
  .d-scrim{background:linear-gradient(180deg,rgba(0,0,0,.78) 0%,rgba(0,0,0,.28) 45%,transparent 100%),linear-gradient(180deg,transparent 65%,rgba(0,0,0,.6) 100%)}
  .d-hud{position:relative;left:auto;right:auto;bottom:auto;padding:16px var(--pad) 8px;flex-direction:column;align-items:stretch;gap:14px}
- .d-film{font-size:36px}
+ .d-film{font-size:26px;line-height:1.05}
  .d-k{margin-bottom:8px;font-size:10px}
  .d-ctrl{flex-direction:row;justify-content:space-between;align-items:center}
  .d-count{font-size:24px}
@@ -171,11 +176,11 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
 </head>
 <body>
 <section class="d" aria-labelledby="d-h">
-  <div class="d-th" id="d-th" tabindex="0" aria-label="Шоурил проектов. Стрелки — переключение, пробел — пауза">
+  <div class="d-th" id="d-th" tabindex="0" aria-label="Шоурил VFX-эффектов. Стрелки — переключение, пробел — пауза">
     <canvas id="d-cv"></canvas>
     <div class="d-scrim"></div>
     <div class="d-grain" id="d-grain"></div>
-    <div class="d-top"><p class="wx-eyebrow">Проекты и разборы шотов</p><div class="d-tr"><span class="d-live" id="d-live"><i></i><span id="d-state">Автопоказ</span></span><button class="d-reel d-reel-top" id="d-reel2" type="button">Полный плеер · все шоты <span>→</span></button></div></div>
+    <div class="d-top"><p class="wx-eyebrow">Шоты по видам эффектов</p><div class="d-tr"><span class="d-live" id="d-live"><i></i><span id="d-state">Автопоказ</span></span><button class="d-reel d-reel-top" id="d-reel2" type="button">Полный плеер · все шоты <span>→</span></button></div></div>
     <div class="d-hud d-desk" id="d-hud">
       <div class="d-title" id="d-title"><p class="d-k" id="d-k">&nbsp;</p><h2 class="d-film" id="d-h">&nbsp;</h2><p class="d-tags" id="d-tags">&nbsp;</p></div>
       <div class="d-ctrl">
@@ -186,7 +191,7 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
     <div class="d-prog"><i id="d-pi"></i></div>
   </div>
   <div class="d-under">
-    <nav class="wx-tabs" id="d-tabs" role="tablist" aria-label="Фильтр по типу работ"></nav>
+    <nav class="wx-tabs" id="d-tabs" role="tablist" aria-label="Фильтр по видам VFX-эффектов"></nav>
     <button class="d-reel" id="d-reel" type="button">Открыть полный плеер <span>→</span></button>
   </div>
   <div class="d-tl" id="d-tl" aria-label="Таймлайн шотов"></div>
@@ -200,8 +205,8 @@ html.is-embed .wx-lb-top{padding:10px var(--pad);min-height:52px}
 var DEFAULT_MEDIA='../media/works/v1/';
 var DEFAULT_JSON='../v1/visuals/works.json';
 var DEFAULT_REEL='../v1/visuals/works.html?v=14#m=../../media/works/v1/&q=sd';
-var TAG_RU={creature:'Существа',anim:'Анимация',crowd:'Массовка',groom:'Грум',pyro:'Пиротехника',destr:'Разрушения',water:'Вода',magic:'Магия',particles:'Частицы',hard:'Техника',env:'Окружение',fullcg:'Full CG'};
-var MAIN_TAGS=['pyro','creature','fullcg','env','anim'];
+var TAG_RU={creature:'Существа',anim:'Анимация',crowd:'Массовка',groom:'Шерсть и волосы',pyro:'Пиротехника',destr:'Разрушения',water:'Вода и шторм',magic:'Магия FX',particles:'Частицы',hard:'Техника и CG',env:'Окружение',fullcg:'Full CG'};
+var MAIN_TAGS=['pyro','hard','creature','env','fullcg','destr'];
 var FPS=12,FR=32;
 var reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
@@ -279,8 +284,12 @@ function load(){
     films.forEach(function(f){f.tags=Object.keys(f.tc).sort(function(a,b){return f.tc[b]-f.tc[a]})});
     films.sort(function(a,b){return b.shots.length-a.shots.length||a.order-b.order});
     var shots=[];films.forEach(function(f,fi){f.i=fi;f.shots.forEach(function(s,si){s.f=f;s.si=si;s.gi=shots.length;shots.push(s)})});
-    var tags=d.tags.map(function(t){var k=t[0];return{k:k,ru:TAG_RU[k]||t[1],n:d.shots.filter(function(s){return s.tags.indexOf(k)>=0}).length}}).sort(function(a,b){return b.n-a.n});
-    return{films:films,shots:shots,tags:tags}});
+    var tags=d.tags.map(function(t){var k=t[0],en=t[1];var list=shots.filter(function(s){return s.tags.indexOf(k)>=0});return{k:k,ru:TAG_RU[k]||en,en:en,n:list.length,shots:list}}).sort(function(a,b){return b.n-a.n});
+    var effects=tags.map(function(t,idx){
+      var fset=[];t.shots.forEach(function(s){if(fset.indexOf(s.f.name)<0)fset.push(s.f.name)});
+      return{i:idx,k:t.k,name:t.ru,en:t.en,shots:t.shots,n:t.n,films:fset,filmsStr:fset.slice(0,3).join(' · ')};
+    });
+    return{films:films,shots:shots,tags:tags,effects:effects}});
   return dataP}
 
 /* ---------- Player: plays a list of shots on one canvas with crossfade ---------- */
@@ -343,7 +352,7 @@ function lightbox(){
   var film=q('.wx-lb-film'),tg=q('.wx-lb-tags'),cnt=q('.wx-lb-count'),ths=q('.wx-lb-thumbs'),frame=q('.wx-lb-frame'),reelBtn=q('.wx-lb-reel');
   var thumbsEls=[],openedReelOnly=false,lastFocus=null;
   var pl=new Player(q('canvas'),{mode:'contain',zoom:0,xfade:420,cap:1920,
-    onShot:function(i,s){film.textContent=s.f.name;tg.textContent=tagsRu(s.tags);cnt.innerHTML='<b>'+pad(i+1)+'</b> / '+pad(pl.list.length);
+    onShot:function(i,s){film.textContent=tagsRu(s.tags,3);tg.textContent=s.f.name;cnt.innerHTML='<b>'+pad(i+1)+'</b> / '+pad(pl.list.length);
       thumbsEls.forEach(function(t,j){t.classList.toggle('is-on',j===i);t.classList.toggle('is-done',j<i)});
       var a=thumbsEls[i];if(a){var L=a.offsetLeft-ths.clientWidth/2+a.offsetWidth/2;ths.scrollTo({left:L,behavior:reduced?'auto':'smooth'})}},
     onProgress:function(p){var a=thumbsEls[pl.i];if(a)a.style.setProperty('--p',p.toFixed(3))},
@@ -383,36 +392,57 @@ var mq=window.matchMedia('(max-width:760px)');
 function placeHud(){var h=$('d-hud'),th=$('d-th');if(mq.matches){if(h.parentNode===th)th.parentNode.insertBefore(h,th.nextSibling)}else if(h.parentNode!==th)th.insertBefore(h,$('d-pi').parentNode)}
 placeHud();mq.addEventListener('change',placeHud);
 WX.load().then(function(D){
-  var list=D.shots,cur='all',sl=[];
+  var list=D.shots,cur='all',sl=[],firstScroll=true;
+  var enMap={};D.tags.forEach(function(t){enMap[t.k]=t.en});
+  function orderedTags(s){
+    if(cur==='all'||s.tags.indexOf(cur)<=0)return s.tags;
+    return [cur].concat(s.tags.filter(function(k){return k!==cur}))}
+  function primaryEffect(s){
+    var k=cur!=='all'?cur:s.tags[0];
+    return WX.TAG_RU[k]||WX.tagsRu(s.tags,1)}
+  function pickStart(arr){
+    var qi=arr.findIndex(function(s){return s.f.name==='Fallout S2'});
+    if(qi<0)qi=arr.findIndex(function(s){return s.f.name==='T-34'});
+    return qi>=0?qi:0}
   var pl=new WX.Player($('d-cv'),{cap:1920,loops:2,xfade:900,zoom:.06,
     onShot:function(i,s){
-      $('d-k').innerHTML='Проект <b>'+WX.pad(s.f.i+1)+'</b> / '+WX.pad(D.films.length)+' · шот '+WX.pad(s.si+1)+' / '+WX.pad(s.f.shots.length);
-      $('d-h').textContent=s.f.name;$('d-tags').textContent=WX.tagsRu(s.tags);
+      var ef=D.effects.find(function(x){return x.k===cur});
+      var ot=orderedTags(s),enStr=ot.map(function(k){return enMap[k]||k}).join(' · ');
+      $('d-k').innerHTML=(ef?ef.name+' · ':'Эффект · шот ')+'<b>'+WX.pad(i+1)+'</b> / '+WX.pad(list.length);
+      $('d-h').textContent=WX.tagsRu(ot,2);
+      $('d-tags').innerHTML='<b>'+s.f.name+'</b> · '+enStr;
       var t=$('d-title');t.classList.remove('d-swap');void t.offsetWidth;t.classList.add('d-swap');
       $('d-n').textContent=WX.pad(i+1);$('d-tot').textContent=WX.pad(list.length);
       sl.forEach(function(b,j){b.classList.toggle('is-on',j===i)});
-      var a=sl[i],tl=$('d-tl');if(a&&tl.scrollWidth>tl.clientWidth+4)tl.scrollTo({left:a.offsetLeft-tl.clientWidth/2+a.offsetWidth/2,behavior:WX.reduced?'auto':'smooth'})},
+      var a=sl[i],tl=$('d-tl');
+      if(a&&tl.scrollWidth>tl.clientWidth+4){tl.scrollTo({left:a.offsetLeft-tl.clientWidth/2+a.offsetWidth/2,behavior:(firstScroll||WX.reduced)?'auto':'smooth'});firstScroll=false}},
     onProgress:function(p){$('d-pi').style.transform='scaleX('+p.toFixed(4)+')';var a=sl[pl.i];if(a)a.style.setProperty('--p',p.toFixed(4))},
     onPlay:function(on){$('d-play').textContent=on?'❚❚':'▶';$('d-play').setAttribute('aria-label',on?'Пауза':'Смотреть');$('d-state').textContent=on?'Автопоказ':'Пауза';$('d-live').classList.toggle('is-paused',!on)}});
   if(WX.reduced)pl.o.onPlay(false);
-  var tip=$('d-tip'),tlEl=$('d-tl');
+  var tip=$('d-tip'),tlEl=$('d-tl'),tabsEl=$('d-tabs');
   tlEl.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&tlEl.scrollWidth>tlEl.clientWidth){e.preventDefault();tlEl.scrollLeft+=e.deltaY}},{passive:false});
+  tabsEl.addEventListener('wheel',function(e){if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&tabsEl.scrollWidth>tabsEl.clientWidth){e.preventDefault();tabsEl.scrollLeft+=e.deltaY}},{passive:false});
   function timeline(){
     tlEl.innerHTML='';sl=[];
-    list.forEach(function(s,j){var b=document.createElement('button');b.type='button';b.className='d-sl'+(j&&list[j-1].film!==s.film?' fs':'');b.setAttribute('aria-label',s.film+', шот '+(s.si+1));
+    list.forEach(function(s,j){
+      var efName=primaryEffect(s),b=document.createElement('button');
+      b.type='button';b.className='d-sl';b.setAttribute('aria-label',efName+' · '+s.film+', шот '+(j+1));
       var c=document.createElement('canvas');b.appendChild(c);b.appendChild(document.createElement('i'));tlEl.appendChild(b);sl.push(b);WX.thumb(c,s);
       b.onclick=function(){pl.go(j)};
-      b.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse')return;var r=b.getBoundingClientRect(),R=tlEl.closest('.d').getBoundingClientRect();tip.textContent=s.film+' · '+WX.pad(j+1);var lx=Math.max(80,Math.min(R.width-80,r.left+r.width/2-R.left));tip.style.left=lx+'px';tip.style.top=(r.top-R.top-10)+'px';tip.classList.add('on')});
+      b.addEventListener('pointerenter',function(e){if(e.pointerType!=='mouse')return;var r=b.getBoundingClientRect(),R=tlEl.closest('.d').getBoundingClientRect();tip.textContent=efName+' · '+s.film;var lx=Math.max(80,Math.min(R.width-80,r.left+r.width/2-R.left));tip.style.left=lx+'px';tip.style.top=(r.top-R.top-10)+'px';tip.classList.add('on')});
       b.addEventListener('pointerleave',function(){tip.classList.remove('on')})});
-    var nf={};list.forEach(function(s){nf[s.film]=1});
-    $('d-lg1').textContent=WX.shotsWord(list.length)+' · '+Object.keys(nf).length+' '+WX.plural(Object.keys(nf).length,'проект','проекта','проектов');
+    var ef=D.effects.find(function(x){return x.k===cur});
+    if(ef){var nf={};list.forEach(function(s){nf[s.film]=1});var nfc=Object.keys(nf).length;
+      $('d-lg1').textContent=ef.name+' · '+WX.shotsWord(list.length)+' · '+nfc+' '+WX.plural(nfc,'проект','проекта','проектов')}
+    else{$('d-lg1').textContent=WX.shotsWord(list.length)+' · '+D.effects.length+' '+WX.plural(D.effects.length,'вид','вида','видов')+' VFX'}
     $('d-lg2').textContent='клик по кадру — перейти · колёсико — прокрутка ленты'}
-  /* 6 main filter tabs */
-  var tabs=WX.mainTags(D);
-  tabs.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='wx-tab';b.setAttribute('role','tab');b.setAttribute('aria-selected',t.k==='all'?'true':'false');b.innerHTML=t.ru+'<sup>'+t.n+'</sup>';
-    b.onclick=function(){if(cur===t.k)return;cur=t.k;$('d-tabs').querySelectorAll('.wx-tab').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
-      list=cur==='all'?D.shots:D.shots.filter(function(s){return s.tags.indexOf(cur)>=0});timeline();pl.set(list,0)};$('d-tabs').appendChild(b)});
-  timeline();pl.set(list,0,true);
+  /* All 12 VFX effect tabs + All 67 */
+  var tabs=[{k:'all',name:'Все',n:D.shots.length}].concat(D.effects);
+  tabs.forEach(function(t){var b=document.createElement('button');b.type='button';b.className='wx-tab';b.setAttribute('role','tab');b.setAttribute('aria-selected',t.k==='all'?'true':'false');b.innerHTML=t.name+'<sup>'+t.n+'</sup>';
+    b.onclick=function(){if(cur===t.k)return;cur=t.k;tabsEl.querySelectorAll('.wx-tab').forEach(function(x){x.setAttribute('aria-selected',x===b?'true':'false')});
+      list=cur==='all'?D.shots:D.shots.filter(function(s){return s.tags.indexOf(cur)>=0});timeline();pl.set(list,pickStart(list))};tabsEl.appendChild(b)});
+  var qi=pickStart(list);
+  timeline();pl.set(list,qi,true);
   $('d-prev').onclick=function(){pl.prevShot()};$('d-next').onclick=function(){pl.next()};$('d-play').onclick=function(){pl.toggle()};
   $('d-th').addEventListener('keydown',function(e){if(e.key==='ArrowRight')pl.next();else if(e.key==='ArrowLeft')pl.prevShot();else if(e.key===' '){e.preventDefault();pl.toggle()}else if(e.key==='Enter')WX.lightbox().open(list,pl.i)});
   $('d-cv').addEventListener('click',function(){pl.toggle()});
