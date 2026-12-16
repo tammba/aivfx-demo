@@ -513,7 +513,7 @@ WX.load().then(function(D){
     a.className='b-card';a.dataset.k=ef.k;a.tabIndex=0;a.setAttribute('role','button');
     a.setAttribute('aria-label',ef.name+' — '+shot.f.name);
     a.innerHTML='<img src="'+WX.posterUrl(shot.id)+'" alt="'+ef.name+'">'+
-      '<video autoplay muted loop playsinline webkit-playsinline preload="auto"></video>'+
+      '<video autoplay muted loop playsinline webkit-playsinline preload="auto"'+(i<4?' src="'+WX.mp4Url(shot.id)+'"':'')+'></video>'+
       '<div class="b-cap"><h3>'+ef.name+'</h3><p class="b-film">'+shot.f.name+'</p></div>';
     $('b-grid').appendChild(a);
     var vid=a.querySelector('video');
@@ -524,6 +524,7 @@ WX.load().then(function(D){
     cardMap.set(a,st);
 
     vid.addEventListener('playing',function(){a.classList.add('is-playing')});
+    vid.addEventListener('timeupdate',function(){if(vid.currentTime>0.02)a.classList.add('is-playing')});
     vid.addEventListener('pause',function(){a.classList.remove('is-playing')});
     var retryReady=function(){if(st.wantPlay&&vid.paused&&!document.hidden)playCard(st)};
     vid.addEventListener('loadeddata',retryReady);
@@ -582,6 +583,7 @@ WX.load().then(function(D){
       cards.forEach(function(c){playIO.observe(c.el);farIO.observe(c.el)});
     }
 
+    window.addEventListener('message',function(e){if(e.data&&e.data.type==='aivfx:play'){syncCards();retryPlaying();}});
     document.addEventListener('visibilitychange',function(){
       if(document.hidden){cards.forEach(function(c){stopCard(c,false)})}
       else{syncCards();retryPlaying()}
