@@ -114,7 +114,7 @@ html,body{overflow:hidden;height:100%}
 .d-tabs .wx-tab:hover,.d-tabs .wx-tab[aria-selected=true]{color:#FFFFFF}
 .d-tl{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:5px;height:62px;padding:6px clamp(16px,2.4vw,32px) 10px;width:100%;pointer-events:auto}
 .d-tl[hidden]{display:none}
-.d-sl{position:relative;min-width:0;height:100%;padding:0;opacity:.68;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);overflow:hidden;transition:opacity .2s,border-color .2s}
+.d-sl{min-width:0;position:relative;min-width:0;height:100%;padding:0;opacity:.68;border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);overflow:hidden;transition:opacity .2s,border-color .2s}
 .d-sl img{width:100%;height:100%;object-fit:cover;object-position:center}
 .d-sl:hover{opacity:.95;border-color:rgba(255,255,255,.42)}
 .d-sl.is-on{opacity:1;border-color:var(--accent)}
@@ -129,7 +129,7 @@ html,body{overflow:hidden;height:100%}
  .d-count{display:none}
  .d-prog{margin:0 12px}
  .d-tabs-wrap{padding:2px 12px 0}
- .d-tabs{gap:14px}
+ .d-tabs{gap:14px;padding-right:28px;-webkit-mask-image:linear-gradient(90deg,#000 86%,transparent 100%);mask-image:linear-gradient(90deg,#000 86%,transparent 100%)}
  .d-tabs .wx-tab{font-size:10px;padding:7px 0}
  .d-tl{display:flex;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;height:52px;padding:5px 12px 10px;gap:6px}
  .d-tl::-webkit-scrollbar{display:none}
