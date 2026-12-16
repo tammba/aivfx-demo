@@ -424,8 +424,8 @@ window.WX={load:load,mp4Url:mp4Url,posterUrl:posterUrl,safePlay:safePlay,loop:lo
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
-WX.load(function(D){
-  var effects=WX.buildEffects(D.shots);
+WX.load().then(function(D){
+  var effects=D.effects;
   var grid=$('b-grid'), frame=$('b-frame');
   var cards=[], activeIdx=-1, lastUserAt=0, retryArmed=false;
 
