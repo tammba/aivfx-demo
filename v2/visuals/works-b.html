@@ -406,14 +406,29 @@ window.WX={load:load,mp4Url:mp4Url,posterUrl:posterUrl,safePlay:safePlay,loop:lo
 <script>
 (function(){
 var $=function(id){return document.getElementById(id)};
-WX.load(function(D){
-  var effects=WX.buildEffects(D.shots);
-  var mqMobile=window.matchMedia('(max-width: 768px)');
-  var isMob=mqMobile.matches;
-  var cards=[], hovered=null, retryArmed=false;
+var mqMobile=window.matchMedia('(max-width:768px)');
+var MAX_MOBILE_ACTIVE=4;
+WX.load().then(function(D){
+  var effects=D.effects,cards=[],cardMap=new Map(),hovered=null,retryArmed=false;
+
+  function armRetry(){
+    if(retryArmed)return;
+    retryArmed=true;
+    var retryOnce=function(){
+      retryArmed=false;
+      window.removeEventListener('touchstart',retryOnce);
+      window.removeEventListener('pointerdown',retryOnce);
+      window.removeEventListener('scroll',retryOnce);
+      retryPlaying();
+    };
+    window.addEventListener('touchstart',retryOnce,{passive:true});
+    window.addEventListener('pointerdown',retryOnce,{passive:true});
+    window.addEventListener('scroll',retryOnce,{passive:true});
+  }
 
   function playCard(st){
-    if(!st||document.hidden)return;
+    if(WX.reduced||document.hidden||!st)return;
+    st.wantPlay=true;
     var v=st.vid;
     var url=WX.mp4Url(st.shot.id);
     v.muted=true;
@@ -421,36 +436,75 @@ WX.load(function(D){
     v.loop=true;
     v.autoplay=true;
     v.playsInline=true;
-    v.setAttribute('muted','');
     v.setAttribute('playsinline','');
     v.setAttribute('webkit-playsinline','');
-    if(!v.getAttribute('src')){
-      v.setAttribute('src',url);
-      try{v.load()}catch(e){}
+    if(v.getAttribute('src')!==url){
+      v.preload='auto';
+      v.src=url;
     }
     var p=v.play();
-    if(p&&typeof p.catch==='function')p.catch(function(){armRetry()});
-  }
-
-  function kickAll(){
-    if(document.hidden)return;
-    var limit=mqMobile.matches?4:cards.length;
-    for(var i=0;i<cards.length;i++){
-      if(i<limit||cards[i]===hovered)playCard(cards[i]);
+    if(p&&typeof p.catch==='function'){
+      p.catch(function(){armRetry()});
     }
   }
 
-  function armRetry(){
-    if(retryArmed)return;
-    retryArmed=true;
-    var go=function(){
-      retryArmed=false;
-      kickAll();
-    };
-    ['touchstart','pointerdown','click','scroll','keydown'].forEach(function(ev){
-      window.addEventListener(ev,go,{once:true,passive:true});
-      document.addEventListener(ev,go,{once:true,passive:true});
+  function stopCard(st,unload){
+    if(!st)return;
+    st.wantPlay=false;
+    var v=st.vid;
+    try{v.pause()}catch(e){}
+    st.el.classList.remove('is-playing');
+    if(unload&&v.getAttribute('src')){
+      v.removeAttribute('src');
+      try{v.load()}catch(e){}
+    }
+  }
+
+  function retryPlaying(){
+    if(WX.reduced||document.hidden)return;
+    cards.forEach(function(st){
+      if(!st.wantPlay)return;
+      var v=st.vid;
+      if(!v.getAttribute('src'))playCard(st);
+      else if(v.paused){
+        v.muted=true;
+        v.playsInline=true;
+        var p=v.play();
+        if(p&&typeof p.catch==='function')p.catch(function(){armRetry()});
+      }
     });
+  }
+
+  function syncCards(){
+    if(WX.reduced||document.hidden){
+      cards.forEach(function(c){stopCard(c,false)});
+      return;
+    }
+    var isMob=mqMobile.matches;
+    var vis=cards.filter(function(c){return c.visible});
+    var activeList;
+    if(!isMob){
+      activeList=vis;
+    }else{
+      var vh=window.innerHeight||document.documentElement.clientHeight||1;
+      var mid=vh/2;
+      activeList=vis.slice().sort(function(a,b){
+        if(a===hovered)return -1;
+        if(b===hovered)return 1;
+        if(Math.abs(b.ratio-a.ratio)>0.05)return b.ratio-a.ratio;
+        var ra=a.el.getBoundingClientRect(),rb=b.el.getBoundingClientRect();
+        var da=Math.abs((ra.top+ra.bottom)/2-mid),db=Math.abs((rb.top+rb.bottom)/2-mid);
+        if(Math.abs(da-db)>4)return da-db;
+        return a.i-b.i;
+      }).slice(0,MAX_MOBILE_ACTIVE);
+    }
+    var activeSet=new Set(activeList);
+    cards.forEach(function(c){
+      if(!activeSet.has(c)){
+        stopCard(c,!c.near||isMob);
+      }
+    });
+    activeList.forEach(function(c){playCard(c)});
   }
 
   effects.forEach(function(ef,i){
@@ -458,48 +512,83 @@ WX.load(function(D){
     var a=document.createElement('article');
     a.className='b-card';a.dataset.k=ef.k;a.tabIndex=0;a.setAttribute('role','button');
     a.setAttribute('aria-label',ef.name+' — '+shot.f.name);
-    var eagerSrc=(!isMob||i<4)?(' src="'+WX.mp4Url(shot.id)+'"'):'';
     a.innerHTML='<img src="'+WX.posterUrl(shot.id)+'" alt="'+ef.name+'">'+
-      '<video autoplay muted loop playsinline webkit-playsinline preload="auto" poster="'+WX.posterUrl(shot.id)+'"'+eagerSrc+'></video>'+
+      '<video autoplay muted loop playsinline webkit-playsinline preload="auto"></video>'+
       '<div class="b-cap"><h3>'+ef.name+'</h3><p class="b-film">'+shot.f.name+'</p></div>';
     $('b-grid').appendChild(a);
     var vid=a.querySelector('video');
     vid.muted=true;vid.defaultMuted=true;vid.loop=true;vid.autoplay=true;vid.playsInline=true;
-    vid.setAttribute('muted','');vid.setAttribute('playsinline','');vid.setAttribute('webkit-playsinline','');
-    var st={el:a,ef:ef,shot:shot,vid:vid,i:i};
+    vid.setAttribute('playsinline','');vid.setAttribute('webkit-playsinline','');
+    var st={el:a,ef:ef,shot:shot,vid:vid,i:i,visible:false,near:false,ratio:0,wantPlay:false};
     cards.push(st);
+    cardMap.set(a,st);
 
-    var showVid=function(){if(vid.readyState>=2||vid.currentTime>0.01)a.classList.add('is-playing')};
-    vid.addEventListener('playing',showVid);
-    vid.addEventListener('loadeddata',function(){showVid();if(vid.paused&&(!mqMobile.matches||i<4))playCard(st)});
-    vid.addEventListener('canplay',function(){showVid();if(vid.paused&&(!mqMobile.matches||i<4))playCard(st)});
-    vid.addEventListener('timeupdate',showVid);
+    vid.addEventListener('playing',function(){a.classList.add('is-playing')});
+    vid.addEventListener('pause',function(){a.classList.remove('is-playing')});
+    var retryReady=function(){if(st.wantPlay&&vid.paused&&!document.hidden)playCard(st)};
+    vid.addEventListener('loadeddata',retryReady);
+    vid.addEventListener('canplay',retryReady);
 
     a.addEventListener('pointerenter',function(e){
       if(e.pointerType!=='mouse')return;
-      hovered=st;a.classList.add('is-hovered');playCard(st);
+      hovered=st;
+      a.classList.add('is-hovered');
+      playCard(st);
     });
     a.addEventListener('pointerleave',function(e){
       if(e.pointerType!=='mouse')return;
-      if(hovered===st)hovered=null;a.classList.remove('is-hovered');
+      if(hovered===st)hovered=null;
+      a.classList.remove('is-hovered');
     });
     var open=function(){var gi=D.shots.indexOf(ef.shots[0]);WX.lightbox().open(D.shots,gi>=0?gi:0)};
     a.addEventListener('click',open);
     a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open()}});
   });
 
-  /* Kick native Safari playback immediately + gentle retries, WITHOUT nested IntersectionObserver! */
-  kickAll();
-  setTimeout(kickAll,250);
-  setTimeout(kickAll,900);
-  armRetry();
+  if(!WX.reduced&&cards.length){
+    var vh=window.innerHeight||document.documentElement.clientHeight||800;
+    var vw=window.innerWidth||document.documentElement.clientWidth||1200;
+    cards.forEach(function(c){
+      var r=c.el.getBoundingClientRect();
+      var inView=r.bottom>0&&r.top<vh&&r.right>0&&r.left<vw;
+      c.visible=inView;
+      c.near=r.bottom>-350&&r.top<vh+350;
+      c.ratio=inView?1:0;
+    });
+    syncCards();
+    armRetry();
 
-  window.addEventListener('message',function(e){
-    if(e.data&&e.data.type==='aivfx:play')kickAll();
-  });
-  document.addEventListener('visibilitychange',function(){
-    if(!document.hidden)kickAll();
-  });
+    if('IntersectionObserver' in window){
+      var playIO=new IntersectionObserver(function(es){
+        es.forEach(function(e){
+          var st=cardMap.get(e.target);
+          if(!st)return;
+          st.visible=e.isIntersecting;
+          st.ratio=e.intersectionRatio||0;
+          if(st.visible)st.near=true;
+        });
+        syncCards();
+      },{threshold:[0,0.1,0.35,0.7]});
+      var farIO=new IntersectionObserver(function(es){
+        var changed=false;
+        es.forEach(function(e){
+          var st=cardMap.get(e.target);
+          if(!st)return;
+          st.near=e.isIntersecting;
+          if(!st.near){st.visible=false;st.ratio=0;changed=true}
+        });
+        if(changed)syncCards();
+      },{rootMargin:'350px 0px',threshold:0});
+      cards.forEach(function(c){playIO.observe(c.el);farIO.observe(c.el)});
+    }
+
+    document.addEventListener('visibilitychange',function(){
+      if(document.hidden){cards.forEach(function(c){stopCard(c,false)})}
+      else{syncCards();retryPlaying()}
+    });
+    if(mqMobile.addEventListener)mqMobile.addEventListener('change',syncCards);
+    else if(mqMobile.addListener)mqMobile.addListener(syncCards);
+  }
 });
 })();
 </script>
