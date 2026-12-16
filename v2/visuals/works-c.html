@@ -200,7 +200,14 @@ function load(){
 
 function safePlay(v){
   if(!v)return;
+  v.autoplay=true;
   v.muted=true;
+  v.defaultMuted=true;
+  v.playsInline=true;
+  v.setAttribute('autoplay','');
+  v.setAttribute('muted','');
+  v.setAttribute('playsinline','');
+  v.setAttribute('webkit-playsinline','');
   var p=v.play();
   if(p&&p.catch)p.catch(function(){});
 }
@@ -220,7 +227,7 @@ function lightbox(){
       '<button class="wx-btn wx-lb-x" type="button" aria-label="Закрыть">✕</button>'+
     '</div>'+
     '<div class="wx-lb-main">'+
-      '<div class="wx-lb-stage"><video autoplay muted loop playsinline controls preload="auto"></video></div>'+
+      '<div class="wx-lb-stage"><video autoplay muted loop playsinline webkit-playsinline controls preload="auto"></video></div>'+
       '<button class="wx-lb-nav wx-lb-prev" type="button" aria-label="Предыдущий эффект">←</button>'+
       '<button class="wx-lb-nav wx-lb-next" type="button" aria-label="Следующий эффект">→</button>'+
     '</div>'+
@@ -229,7 +236,18 @@ function lightbox(){
   document.body.appendChild(root);
   var q=function(s){return root.querySelector(s)};
   var shell=q('.wx-lb-shell'),film=q('.wx-lb-film'),tg=q('.wx-lb-tags'),cnt=q('.wx-lb-count'),ths=q('.wx-lb-thumbs'),vid=q('video'),mainEl=q('.wx-lb-main'),backBtn=q('.wx-lb-back'),xBtn=q('.wx-lb-x');
-  var list=[],idx=0,thumbsEls=[],lastFocus=null,pushedState=false,closingFromPop=false;
+  var list=[],idx=0,thumbsEls=[],lastFocus=null,pushedState=false,closingFromPop=false,wantAutoPlay=false;
+
+  vid.autoplay=true;vid.muted=true;vid.defaultMuted=true;vid.loop=true;vid.playsInline=true;
+  vid.setAttribute('autoplay','');vid.setAttribute('muted','');vid.setAttribute('playsinline','');vid.setAttribute('webkit-playsinline','');
+
+  function ensureLbPlay(){
+    if(!wantAutoPlay||!root.classList.contains('is-open')||reduced)return;
+    if(vid.paused&&vid.getAttribute('src'))safePlay(vid);
+  }
+  vid.addEventListener('playing',function(){wantAutoPlay=false});
+  vid.addEventListener('loadeddata',ensureLbPlay);
+  vid.addEventListener('canplay',ensureLbPlay);
 
   vid.addEventListener('timeupdate',function(){
     var a=thumbsEls[idx];
@@ -243,6 +261,8 @@ function lightbox(){
     film.textContent=tagsRu(s.tags,3);
     tg.textContent=s.f.name;
     cnt.innerHTML='<b>'+pad(idx+1)+'</b> / '+pad(L);
+    vid.autoplay=true;vid.muted=true;vid.defaultMuted=true;vid.playsInline=true;
+    vid.setAttribute('autoplay','');vid.setAttribute('muted','');vid.setAttribute('playsinline','');vid.setAttribute('webkit-playsinline','');
     vid.poster=posterUrl(s.id);
     if(vid.getAttribute('src')!==mp4Url(s.id)){
       vid.src=mp4Url(s.id);
@@ -250,6 +270,7 @@ function lightbox(){
     }else{
       try{vid.currentTime=0}catch(e){}
     }
+    wantAutoPlay=!reduced;
     if(!reduced)safePlay(vid);
     thumbsEls.forEach(function(t,j){
       t.classList.toggle('is-on',j===idx);
@@ -290,6 +311,7 @@ function lightbox(){
 
   function close(){
     if(!root.classList.contains('is-open'))return;
+    wantAutoPlay=false;
     root.classList.remove('is-open','is-single');
     shell.classList.remove('is-dragging');
     shell.style.transform='';shell.style.opacity='';
