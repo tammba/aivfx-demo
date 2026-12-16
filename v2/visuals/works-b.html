@@ -76,10 +76,12 @@ canvas,video,img{display:block}
 @media (prefers-reduced-motion:reduce){*{transition-duration:.01ms!important;animation:none!important}}
 
 </style><style>
-.b{width:100%;height:100vh;padding:6px;background:#000;display:flex;flex-direction:column;overflow:hidden}
+html,body{overflow:hidden;height:100%}
+.b{width:100%;height:100vh;height:100dvh;padding:6px;background:#000;display:flex;flex-direction:column;overflow:hidden}
 .b-grid{flex:1 1 auto;min-height:0;width:100%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr));gap:6px}
 .b-card{position:relative;min-width:0;min-height:0;overflow:hidden;background:#07080B;cursor:pointer;outline:none}
-.b-card img,.b-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.b-card img,.b-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.b-card[data-k="creature"] img,.b-card[data-k="creature"] video{object-position:68% 48%}
 .b-card img{z-index:1;transition:transform .7s var(--ease),filter .3s}
 .b-card video{z-index:2;opacity:0;transition:opacity .25s ease}
 .b-card.is-playing video{opacity:1}
@@ -87,18 +89,15 @@ canvas,video,img{display:block}
 .b-card::after{content:'';position:absolute;inset:0;z-index:3;pointer-events:none;background:linear-gradient(180deg,transparent 50%,rgba(0,0,0,.44) 76%,rgba(0,0,0,.86) 100%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);transition:box-shadow .2s}
 .b-card:hover::after,.b-card:focus-visible::after,.b-card.is-playing::after{box-shadow:inset 0 0 0 1px rgba(255,255,255,.32)}
 .b-cap{position:absolute;left:12px;right:12px;bottom:10px;z-index:4;pointer-events:none;display:flex;flex-direction:column;gap:2px}
-.b-row{display:flex;align-items:center;gap:7px;min-width:0}
 .b-cap h3{font-family:var(--f-d);font-weight:600;font-size:clamp(15px,1.25vw,17px);letter-spacing:-.02em;line-height:1.12;color:#FFFFFF;text-shadow:0 1px 12px rgba(0,0,0,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.b-badge{flex:none;font-family:var(--f-m);font-size:9.5px;line-height:1;padding:3px 5px;border:1px solid rgba(255,255,255,.34);background:rgba(0,0,0,.55);color:#FFFFFF}
 .b-film{font-family:var(--f-m);font-size:10px;letter-spacing:.08em;text-transform:uppercase;color:#B8C0CC;text-shadow:0 1px 10px rgba(0,0,0,.95);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 @media (max-width:768px){
- html,body{overflow-y:auto;height:auto}
- .b{height:auto;min-height:100svh;overflow:visible;padding:6px}
- .b-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none;grid-auto-rows:auto;gap:6px}
- .b-card{aspect-ratio:16/10}
- .b-cap{left:9px;right:9px;bottom:8px}
- .b-cap h3{font-size:14.5px}
- .b-film{font-size:9px}
+ .b{padding:4px}
+ .b-grid{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(5,minmax(0,1fr));gap:4px}
+ .b-card::after{background:linear-gradient(180deg,transparent 42%,rgba(0,0,0,.52) 74%,rgba(0,0,0,.9) 100%)}
+ .b-cap{left:8px;right:8px;bottom:7px;gap:1px}
+ .b-cap h3{font-size:13.5px;line-height:1.15}
+ .b-film{font-size:9px;letter-spacing:.07em}
 }
 </style>
 </head>
@@ -319,11 +318,11 @@ WX.load().then(function(D){
   effects.forEach(function(ef,i){
     var shot=ef.shots[0];
     var a=document.createElement('article');
-    a.className='b-card';a.tabIndex=0;a.setAttribute('role','button');
+    a.className='b-card';a.dataset.k=ef.k;a.tabIndex=0;a.setAttribute('role','button');
     a.setAttribute('aria-label',ef.name+' — '+shot.f.name);
     a.innerHTML='<img src="'+WX.posterUrl(shot.id)+'" alt="'+ef.name+'">'+
       '<video muted loop playsinline preload="metadata" src="'+WX.mp4Url(shot.id)+'"></video>'+
-      '<div class="b-cap"><div class="b-row"><h3>'+ef.name+'</h3>'+(ef.n>1?'<span class="b-badge">'+ef.n+'</span>':'')+'</div><p class="b-film">'+shot.f.name+'</p></div>';
+      '<div class="b-cap"><h3>'+ef.name+'</h3><p class="b-film">'+shot.f.name+'</p></div>';
     $('b-grid').appendChild(a);
     var vid=a.querySelector('video');
     var st={el:a,ef:ef,shot:shot,vid:vid,i:i};
