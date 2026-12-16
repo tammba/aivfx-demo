@@ -114,8 +114,8 @@ body.is-embed .b-grid{padding:6px 6px 118px}
 /* Clean minimal hairline frame matching site style (no viewfinder corner brackets) */
 .b-frame{position:absolute;top:0;left:0;width:0;height:0;z-index:6;pointer-events:none;opacity:0;box-sizing:border-box;
   border-radius:var(--b-rad,4px);
-  border:1px solid color-mix(in srgb,var(--accent,#fff) 28%,rgba(255,255,255,.16));
-  box-shadow:0 0 0 1px rgba(0,0,0,.35);
+  border:1px solid rgba(255,255,255,.24);
+  box-shadow:none;
   transition:transform .26s cubic-bezier(.22,1,.36,1),width .26s cubic-bezier(.22,1,.36,1),height .26s cubic-bezier(.22,1,.36,1),opacity .22s ease;
   will-change:transform,width,height}
 .b-frame.is-ready{opacity:1}
