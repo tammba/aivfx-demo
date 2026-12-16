@@ -108,7 +108,8 @@ body.is-embed .b-grid{padding:6px 6px 118px}
 .b-film{font-family:var(--f-mono);font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:rgba(255,255,255,.52);margin-top:3px;text-shadow:0 1px 8px rgba(0,0,0,.95)}
 .b-card.is-active .b-film{color:rgba(255,255,255,.82)}
 .b-open{position:absolute;top:9px;right:9px;z-index:5;width:24px;height:24px;border-radius:4px;border:1px solid rgba(255,255,255,.16);background:rgba(0,0,0,.42);color:rgba(255,255,255,.72);display:flex;align-items:center;justify-content:center;font-size:11px;line-height:1;opacity:0;transition:opacity .22s ease;pointer-events:none}
-.b-card.is-active .b-open{opacity:.55}
+.b-card.is-active .b-open{opacity:.65;pointer-events:auto}
+.b-card.is-active .b-open:hover{opacity:1;border-color:rgba(255,255,255,.55)}
 
 /* Ultra-subtle, nearly invisible sliding frame */
 .b-frame{position:absolute;top:0;left:0;width:0;height:0;z-index:6;pointer-events:none;opacity:0;box-sizing:border-box;
@@ -427,7 +428,7 @@ var $=function(id){return document.getElementById(id)};
 WX.load().then(function(D){
   var effects=D.effects;
   var grid=$('b-grid'), frame=$('b-frame');
-  var cards=[], activeIdx=-1, lastUserAt=0;
+  var cards=[], activeIdx=-1, clickedIdx=-1, lastUserAt=0;
   var isMob=function(){return window.matchMedia('(max-width: 768px)').matches || window.matchMedia('(hover: none)').matches};
 
   function placeFrame(idx, instant){
@@ -461,7 +462,7 @@ WX.load().then(function(D){
 
   function clearActive(){
     if(activeIdx>=0)stopCard(cards[activeIdx]);
-    activeIdx=-1;
+    activeIdx=-1; clickedIdx=-1;
     if(frame)frame.classList.remove('is-ready');
   }
 
@@ -493,6 +494,7 @@ WX.load().then(function(D){
     }
     if(activeIdx>=0)stopCard(cards[activeIdx]);
     activeIdx=idx;
+    if(clickedIdx!==idx)clickedIdx=-1;
     cards[idx].el.classList.add('is-active');
     placeFrame(idx,!!opts.instant);
     playActive();
@@ -514,7 +516,7 @@ WX.load().then(function(D){
     var preSrc=(!isMob())?(' src="'+WX.mp4Url(shot.id)+'"'):'';
     a.innerHTML='<img src="'+WX.posterUrl(shot.id)+'" alt="'+ef.name+'">'+
       '<video muted loop playsinline webkit-playsinline preload="metadata" poster="'+WX.posterUrl(shot.id)+'"'+preSrc+'></video>'+
-      '<span class="b-open" aria-hidden="true">⤢</span>'+
+      '<span class="b-open" title="Открыть на весь экран" role="button" aria-label="Открыть на весь экран">⤢</span>'+
       '<div class="b-cap"><h3>'+ef.name+'</h3><p class="b-film">'+shot.f.name+'</p></div>';
     grid.insertBefore(a,frame);
     var vid=a.querySelector('video');
@@ -541,12 +543,19 @@ WX.load().then(function(D){
 
     a.addEventListener('click',function(e){
       var hitOpen=!!(e.target&&e.target.closest&&e.target.closest('.b-open'));
-      if(isMob()&&!hitOpen&&activeIdx!==i){
-        e.preventDefault();
+      if(hitOpen){
+        e.stopPropagation();
         setActive(i,{user:true});
+        openShot(i);
         return;
       }
-      setActive(i,{user:true});
+      if(clickedIdx!==i){
+        e.preventDefault();
+        clickedIdx=i;
+        setActive(i,{user:true});
+        playActive();
+        return;
+      }
       openShot(i);
     });
     a.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();openShot(i)}});
