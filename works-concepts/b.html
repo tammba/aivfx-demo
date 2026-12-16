@@ -91,7 +91,7 @@ body.is-embed .b-grid{padding:6px 6px 118px}
 @media (max-width:768px){body.is-embed .b-grid{padding:4px 4px 10px}}
 .b-grid{position:relative;height:100vh;width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr));gap:6px;padding:6px 6px 10px;background:#000}
 .b-card:nth-child(1),.b-card:nth-child(2){grid-column:span 2}
-.b-card{position:relative;overflow:hidden;background:#070709;cursor:pointer;outline:none;border:1px solid rgba(255,255,255,.05);transition:border-color .25s ease}
+.b-card{position:relative;overflow:hidden;border-radius:var(--b-rad,4px);background:#070709;cursor:pointer;outline:none;border:1px solid rgba(255,255,255,.05);transition:border-color .25s ease}
 .b-card img,.b-card video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .26s ease,transform .5s var(--ease),filter .28s ease}
 .b-card img{filter:brightness(.76);z-index:1}
 .b-card video{opacity:0;z-index:2;pointer-events:none}
@@ -111,18 +111,14 @@ body.is-embed .b-grid{padding:6px 6px 118px}
 .b-card.is-active .b-open{opacity:.65;pointer-events:auto}
 .b-card.is-active .b-open:hover{opacity:1;border-color:rgba(255,255,255,.55)}
 
-/* Ultra-subtle, nearly invisible sliding frame */
+/* Clean minimal hairline frame matching site style (no viewfinder corner brackets) */
 .b-frame{position:absolute;top:0;left:0;width:0;height:0;z-index:6;pointer-events:none;opacity:0;box-sizing:border-box;
-  border:1px solid rgba(255,255,255,.18);
-  box-shadow:inset 0 0 0 1px rgba(255,255,255,.04);
+  border-radius:var(--b-rad,4px);
+  border:1px solid color-mix(in srgb,var(--accent,#fff) 28%,rgba(255,255,255,.16));
+  box-shadow:0 0 0 1px rgba(0,0,0,.35);
   transition:transform .26s cubic-bezier(.22,1,.36,1),width .26s cubic-bezier(.22,1,.36,1),height .26s cubic-bezier(.22,1,.36,1),opacity .22s ease;
   will-change:transform,width,height}
 .b-frame.is-ready{opacity:1}
-.b-frame i{position:absolute;width:8px;height:8px;border-color:rgba(255,255,255,.32);border-style:solid;border-width:0}
-.b-frame i:nth-child(1){top:-1px;left:-1px;border-top-width:1px;border-left-width:1px}
-.b-frame i:nth-child(2){top:-1px;right:-1px;border-top-width:1px;border-right-width:1px}
-.b-frame i:nth-child(3){bottom:-1px;left:-1px;border-bottom-width:1px;border-left-width:1px}
-.b-frame i:nth-child(4){bottom:-1px;right:-1px;border-bottom-width:1px;border-right-width:1px}
 
 @media (max-width:768px){
   .b-card:nth-child(1),.b-card:nth-child(2){grid-column:span 1}
@@ -132,7 +128,6 @@ body.is-embed .b-grid{padding:6px 6px 118px}
   .b-film{display:none}
   .b-card::after{background:linear-gradient(180deg,rgba(0,0,0,0) 0%,rgba(0,0,0,.48) 52%,rgba(0,0,0,.9) 100%)}
   .b-open{top:6px;right:6px;width:22px;height:22px;font-size:10px;pointer-events:auto}
-  .b-frame i{width:6px;height:6px}
 }
 @media (prefers-reduced-motion:reduce){
   .b-frame{transition:none}
@@ -141,7 +136,7 @@ body.is-embed .b-grid{padding:6px 6px 118px}
 </head>
 <body>
 <div class="b-grid" id="b-grid" aria-label="Эффекты студии AI-VFX">
-  <div class="b-frame" id="b-frame" aria-hidden="true"><i></i><i></i><i></i><i></i></div>
+  <div class="b-frame" id="b-frame" aria-hidden="true"></div>
 </div>
 <script>
 /* AI-VFX works core: curated VFX effects, HD MP4/WebP media, smooth lightbox with intuitive return (no deps) */
@@ -428,6 +423,8 @@ var $=function(id){return document.getElementById(id)};
 WX.load().then(function(D){
   var effects=D.effects;
   var grid=$('b-grid'), frame=$('b-frame');
+  var ac=(new URLSearchParams(location.search).get('accent')||'').toUpperCase();
+  document.documentElement.style.setProperty('--b-rad', ac==='1C5BFF'?'0px':(ac==='FFFFFF'?'6px':'2px'));
   var cards=[], activeIdx=-1, clickedIdx=-1, lastUserAt=0;
   var isMob=function(){return window.matchMedia('(max-width: 768px)').matches || window.matchMedia('(hover: none)').matches};
 
