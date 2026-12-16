@@ -5,7 +5,8 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="color-scheme" content="dark">
 <title>VFX-эффекты — C · Ленты по эффектам</title>
-<link rel="icon" href="data:,">
+<link rel="icon" type="image/png" sizes="64x64" href="../favicon.png"><link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23050608'/%3E%3Crect x='1' y='1' width='30' height='30' rx='5' fill='none' stroke='%232A2E3A' stroke-width='1.5'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='system-ui,sans-serif' font-weight='800' font-size='14' fill='%23FFFFFF'%3EAI%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
@@ -358,6 +359,26 @@ function lightbox(){
   return LB;
 }
 
+
+/* macOS Safari trackpad fix: forward vertical wheel scroll from embedded iframe directly to parent page */
+if(isEmbed&&window.parent&&window.parent!==window){
+  window.addEventListener('wheel',function(e){
+    var lb=document.querySelector('.wx-lb.is-open');
+    if(lb)return;
+    var dy=e.deltaY,dx=e.deltaX;
+    if(e.deltaMode===1){dy*=16;dx*=16}
+    else if(e.deltaMode===2){dy*=window.innerHeight;dx*=window.innerWidth}
+    if(Math.abs(dy)>=Math.abs(dx)&&Math.abs(dy)>0){
+      try{
+        window.parent.scrollBy(0,dy);
+        e.preventDefault();
+      }catch(err){
+        try{window.parent.postMessage({type:'aivfx:wheel',dy:dy},'*');e.preventDefault()}catch(e2){}
+      }
+    }
+  },{passive:false});
+}
+
 window.WX={load:load,mp4Url:mp4Url,posterUrl:posterUrl,safePlay:safePlay,loop:loop,seen:seen,lightbox:lightbox,
   plural:plural,shotsWord:shotsWord,pad:pad,tagsRu:tagsRu,TAG_EN:TAG_EN,TAG_RU:TAG_RU,MAIN_TAGS:MAIN_TAGS,mainTags:mainTags,el:el,FPS:FPS,FR:FR,
   reduced:reduced,isEmbed:isEmbed,MEDIA:MEDIA,JSON_URL:JSON_URL};
@@ -388,7 +409,7 @@ WX.load().then(function(D){
     };
     tabsEl.appendChild(b);
   });
-  tabsEl.addEventListener('wheel',function(e){
+  if(!WX.isEmbed)tabsEl.addEventListener('wheel',function(e){
     if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&tabsEl.scrollWidth>tabsEl.clientWidth){
       e.preventDefault();tabsEl.scrollLeft+=e.deltaY;
     }
