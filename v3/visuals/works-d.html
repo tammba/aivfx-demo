@@ -444,12 +444,7 @@ if(isEmbed&&window.parent&&window.parent!==window){
     if(e.deltaMode===1){dy*=16;dx*=16}
     else if(e.deltaMode===2){dy*=window.innerHeight;dx*=window.innerWidth}
     if(Math.abs(dy)>=Math.abs(dx)&&Math.abs(dy)>0){
-      try{
-        window.parent.scrollBy(0,dy);
-        e.preventDefault();
-      }catch(err){
-        try{window.parent.postMessage({type:'aivfx:wheel',dy:dy},'*');e.preventDefault()}catch(e2){}
-      }
+      try{window.parent.postMessage({type:'aivfx:wheel',dy:dy},'*');e.preventDefault()}catch(e2){}
     }
   },{passive:false});
 }
